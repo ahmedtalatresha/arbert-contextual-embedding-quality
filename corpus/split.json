@@ -1,0 +1,45 @@
+{
+  "corpus_file": "arabic_dataset_classifiction.csv",
+  "corpus_location": "Kaggle dataset ahmedresha/arabic-dataset-classifiction (not stored in this repository: 302 MB)",
+  "corpus_columns": [
+    "text",
+    "targe"
+  ],
+  "rows_in_distributed_file": 111728,
+  "rows_without_text_dropped": 2939,
+  "usable_rows": 108789,
+  "exact_duplicates_removed": 3263,
+  "documents_after_deduplication": 105526,
+  "deduplication": "Unicode NFKC, diacritics and tatweel removed, punctuation to spaces, whitespace collapsed, lower-cased, then MD5 of the normalised text; the first occurrence of each hash is kept",
+  "split_method": "sklearn.model_selection.train_test_split, test_size=0.30 then 0.50, random_state=42, stratified on the label",
+  "sizes": {
+    "train": 73868,
+    "val": 15829,
+    "test": 15829
+  },
+  "class_counts": {
+    "Culture": 13394,
+    "Diverse": 15965,
+    "Economy": 13694,
+    "Politics": 19779,
+    "Sports": 42694
+  },
+  "label_map": {
+    "0": "Culture",
+    "1": "Diverse",
+    "2": "Economy",
+    "3": "Politics",
+    "4": "Sports"
+  },
+  "test_fingerprint": "abf0ba482bcefdc4d71a116d68101b7f",
+  "test_fingerprint_method": "md5 of the ordered test documents joined by U+0001, followed by '|<n_test>'",
+  "files": {
+    "split_indices.csv": "row_id, source_row, label, class_name, split for all 105,526 documents",
+    "train_row_ids.txt": "train row ids, one per line",
+    "val_row_ids.txt": "validation row ids, one per line",
+    "test_row_ids.txt": "test row ids, one per line",
+    "duplicates_removed.csv": "source_row of each dropped duplicate and the row kept in its place",
+    "rows_dropped_no_text.csv": "source_row of each row dropped for having no text",
+    "build_split.py": "rebuilds all of the above from the corpus CSV and asserts the sizes and fingerprint"
+  }
+}

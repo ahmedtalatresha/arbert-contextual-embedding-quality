@@ -1,0 +1,25 @@
+{
+  "class": "sklearn.feature_extraction.text.TfidfVectorizer",
+  "max_features": 5000,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "fitted_on": "training partition only, 73,868 rows",
+  "training_matrix": [
+    73868,
+    5000
+  ],
+  "nnz": 9765299,
+  "density": 0.02644,
+  "vocab_size": 5000,
+  "preprocessing": "whitespace collapse, strip, lowercase",
+  "corpus": "105,526 documents after removing 3,263 exact duplicates from the 108,789-row distributed file",
+  "split": {
+    "train": 73868,
+    "validation": 15829,
+    "test": 15829,
+    "seed": 42
+  },
+  "test_fingerprint": "abf0ba482bcefdc4d71a116d68101b7f"
+}
