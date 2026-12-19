@@ -22,6 +22,8 @@ README, so it can be read on its own.
 | [`pipeline/`](pipeline/) | The end-to-end notebook: every stage in run order, the entry point if you want to read one file. |
 | [`external-check-sanad/`](external-check-sanad/) | The external check of the central comparison on a second Arabic corpus. |
 | [`word2vec-arm/`](word2vec-arm/) | The Word2Vec ablation arm. |
+| [`figures/`](figures/) | Figures 1 to 14 as PNG and vector PDF, at their manuscript numbers. |
+| [`results/`](results/) | The forty-eight-row result table, the per-configuration metrics, the per-class derivation and Tables 5 to 10 as CSV and XLSX. |
 | [`datasets.md`](datasets.md) | Every dataset and model file, with its size and its link. |
 
 ## The four representations in one line each

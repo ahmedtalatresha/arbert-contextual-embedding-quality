@@ -1,16 +1,11 @@
-# Results: frozen ARBERT
+# Results for this representation
 
-**The per-run result files are not in this folder yet.** They are being handed over as a public
-Kaggle dataset and will be committed here.
+The master result files live one level up, in [`../../results/`](../../results/), because every table
+and figure in the paper spans all three representations and is drawn from the same file.
+The sixteen frozen rows of the master table are the `representation == frozen` rows.
 
-What belongs here:
-
-| File group | Contents |
+| Where | What it holds |
 | --- | --- |
-| classifier bank table | one row per (pooling, classifier): validation accuracy, test accuracy, macro-F1, precision and recall, fit time |
-| seed replicates | the same rows per seed, with mean and standard deviation (fine-tuned folders) |
-| prediction dumps | the predicted test labels per configuration, for the paired significance tests |
-| run logs | the timestamped log of the run, including the split assertion and the test fingerprint |
-
-Every file is small - kilobytes to a few hundred kilobytes. Only the embeddings are large, and those
-are regenerated rather than shipped; see [`../../datasets.md`](../../datasets.md).
+| [`../../results/all_results_full_corpus.csv`](../../results/all_results_full_corpus.csv) | All 48 configurations; the rows for this representation are `representation == frozen`. |
+| [`../../results/tables/`](../../results/tables/) | Tables 5 to 10 as CSV, plus the manuscript workbook. |
+| [`../../results/metrics_classical_full.csv`](../../results/metrics_classical_full.csv) | The classical configurations recomputed from stored predicted labels. |

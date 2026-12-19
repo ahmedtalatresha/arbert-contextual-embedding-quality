@@ -4,9 +4,10 @@ Figure 17 - confusion matrices for the leading configuration of each representat
 Figure 18 - the statistical comparison: paired tests across representations, with the intervals the
 paper reports.
 
-**The rendered files are not in this folder yet.** They are being handed over as a public Kaggle
-dataset and will be committed here as PNG (1200 dpi) and PDF (vector). When they land, this README
-names each file and the results file it was drawn from.
+**The rendered files are not in this folder yet.** Figures 15 to 18 - bootstrap intervals, the forest
+plot, the confusion matrices and the per-class precision and recall - come from the statistics
+notebook and will arrive as a new version of the results package, then be committed here as PNG and
+PDF. When they land, this README names each file and the result file it was drawn from.
 
 What they are drawn from: the prediction dumps and metric files in
 [`../3-finetuned-full-corpus/results/`](../3-finetuned-full-corpus/results/),

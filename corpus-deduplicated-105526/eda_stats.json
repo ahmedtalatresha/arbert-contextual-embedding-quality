@@ -1,0 +1,59 @@
+{
+ "overall": {
+  "documents": 105526,
+  "total_words": 27670714,
+  "mean_words": 262.22,
+  "median_words": 210.0,
+  "q1": 127.0,
+  "q3": 331.0,
+  "min_words": 1,
+  "max_words": 5049
+ },
+ "per_class": {
+  "Culture": {
+   "documents": 13394,
+   "share": 12.69,
+   "mean_words": 276.97,
+   "median_words": 237.0,
+   "q1": 127.0,
+   "q3": 364.0,
+   "longest": 4673
+  },
+  "Diverse": {
+   "documents": 15965,
+   "share": 15.13,
+   "mean_words": 276.15,
+   "median_words": 207.0,
+   "q1": 123.0,
+   "q3": 375.0,
+   "longest": 1828
+  },
+  "Economy": {
+   "documents": 13694,
+   "share": 12.98,
+   "mean_words": 261.92,
+   "median_words": 221.0,
+   "q1": 127.0,
+   "q3": 343.0,
+   "longest": 3399
+  },
+  "Politics": {
+   "documents": 19779,
+   "share": 18.74,
+   "mean_words": 287.9,
+   "median_words": 225.0,
+   "q1": 118.0,
+   "q3": 382.0,
+   "longest": 5049
+  },
+  "Sports": {
+   "documents": 42694,
+   "share": 40.46,
+   "mean_words": 240.58,
+   "median_words": 202.0,
+   "q1": 131.0,
+   "q3": 275.0,
+   "longest": 2539
+  }
+ }
+}
