@@ -129,20 +129,23 @@ epochs with Adam at 1e-3, batch size 32 and cross-entropy loss, on the represent
 ARBERT representations are taken with three poolings — unmasked mean, masked mean and the CLS token —
 with masked mean reported as the main setting.
 
-## Fine-tuned checkpoint
+## Fine-tuned checkpoints
 
-The weights are about 650 MB, so they are not stored in git. They are attached to the release
-[`v1.0-arbert-checkpoint`](https://github.com/ahmedtalatresha/arbert-contextual-embedding-quality/releases/tag/v1.0-arbert-checkpoint)
+**The asset attached here is the pilot encoder, not the model behind the paper's results.** It is the
+ARBERT checkpoint fine-tuned on the 20 per cent sample. The encoder used for the numbers reported in
+the paper was fine-tuned on the full training split (73,868 rows) with three seeds, and is published
+separately; a link is added here as soon as it is live.
+
+The weights are about 650 MB, so they are not stored in git. The pilot encoder is attached to the
+release [`v1.0-arbert-checkpoint`](https://github.com/ahmedtalatresha/arbert-contextual-embedding-quality/releases/tag/v1.0-arbert-checkpoint)
 as `arabert-finetuned-targe.zip` (602 MB): `model.safetensors` (651,404,276 bytes), `config.json`,
 `tokenizer.json`, `tokenizer_config.json` and `training_args.bin`. Load it with
 `AutoTokenizer.from_pretrained(dir)` and `AutoModelForSequenceClassification.from_pretrained(dir)`.
 
-**Which model this is, stated plainly.** This is the checkpoint the fine-tuned embeddings of the
-20 per cent run were computed from; that run's own `checkpoint_info.json` records this directory as
-its source. It is not the model behind the paper's final fine-tuned numbers. Those come from the
-three-seed full-corpus run of 19 December 2026, whose checkpoints were trained inside the notebook
-session and are not separately published; what survives from that run is its embeddings and its
-predictions, which `code/revision/` consumes.
+The pilot fed the fine-tuned embeddings of the 20 per cent run; that run's own `checkpoint_info.json`
+records this directory as its source. The three-seed full-training-split models that produced the
+paper's final fine-tuned numbers were trained inside the notebook session; their embeddings and
+predictions are what `code/revision/` consumes.
 
 ## Citation
 
