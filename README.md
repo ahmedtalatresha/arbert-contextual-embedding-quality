@@ -14,6 +14,7 @@ large for a git repository and is published separately.
 | --- | --- |
 | `code/arbert-finetuned-last-v3.ipynb` | Kaggle notebook: classifier bank evaluated on TF-IDF, frozen ARBERT and fine-tuned ARBERT representations. |
 | `code/fine-tuning-colab.ipynb` | Colab notebook: ARBERT fine-tuning, plus the earlier classifier comparisons. |
+| `code/revision/` | The Kaggle notebooks that produced the paper's numbers: fine-tuning, the classifier bank, the neural grids, the audits and the EDA. Listed below. |
 | `configs/finetuning.json` | Fine-tuning hyperparameters, exactly as coded. |
 | `configs/classifier_bank.json` | The classifier bank, its preprocessing, and the neural training settings. |
 | `data/build_split.py` | Rebuilds the partition and every file under `data/` from the corpus CSV. |
@@ -68,6 +69,31 @@ python3 data/build_split.py arabic_dataset_classifiction.csv data/
 The script asserts the three split sizes and the test fingerprint before writing anything. It needs
 pandas, numpy and scikit-learn. We do not redistribute the corpus in this repository.
 
+## The notebooks behind the paper's numbers
+
+The two notebooks above are the original implementation. The results reported in the paper come from
+the revision's notebooks, kept in `code/revision/`. They ran on Kaggle in the author's account; their
+outputs are cleared here for the same reason as above.
+
+| Notebook | What it does, and what it feeds |
+| --- | --- |
+| `pipeline-arbert-end-to-end.ipynb` | The whole path in one notebook: corpus and split, the three representations, the classifier bank, the metrics. The entry point if you want to read one file. |
+| `train-fine-tuned-arbert-full-corpus-three-seeds.ipynb` | Fine-tunes seeds 42, 7 and 2024 on the full corpus (3 epochs, best checkpoint by validation accuracy) and computes the fine-tuned embeddings. Produces the fine-tuned arm of the main table. |
+| `train-fine-tuned-arbert-20-percent-run.ipynb` | The earlier 20 per cent sample run; CPU only, starting from the released checkpoint. |
+| `evaluation-classical-ml-and-dl-tf-idf-first-run.ipynb` | TF-IDF and frozen ARBERT across the classical bank on the full corpus; the first complete pass. |
+| `evaluation-classical-ml-and-dl-frozen-and-tf-idf.ipynb` | Continuation that completes the bank on the frozen and TF-IDF representations after the session limit. |
+| `evaluation-dl-fine-tuned-arbert-three-seeds.ipynb` | The seven neural architectures on the three fine-tuned seed sources: the mean and standard deviation rows of the fine-tuned arm. |
+| `evaluation-dl-tf-idf-full-corpus.ipynb` | The seven neural architectures on TF-IDF. |
+| `evaluation-dl-tfidf-neural-predictions.ipynb` | Neural predictions on TF-IDF, dumped for the paired significance tests. |
+| `evaluation-dl-frozen-neural-predictions.ipynb` | Neural predictions on the frozen and fine-tuned seed sources, dumped for the same tests. |
+| `evaluation-classical-ml-svm-cpu-check.ipynb` | The linear SVM on the three seed sources, CPU session. |
+| `evaluation-classical-ml-elasticnet-finetuned-cpu.ipynb` | The two elastic-net models on the three fine-tuned sources, CPU session. |
+| `evaluation-classical-ml-word2vec.ipynb` | The Word2Vec arm (CBOW and skip-gram) on the same split and the same sixteen classifiers. |
+| `evaluation-pooling-comparison.ipynb` | The three poolings: unmasked mean, masked mean and CLS. |
+| `evaluation-external-sanad-check.ipynb` | The external check of the central comparison on SANAD. |
+| `audit-duplicate-documents.ipynb`, `audit-near-duplicate-documents.ipynb`, `audit-labels.ipynb` | The corpus audits behind the dataset section: exact duplicates, near duplicates, label distribution. |
+| `eda-on-the-deduplicated-corpus.ipynb` | Descriptive statistics and the EDA figures on the 105,526 documents. |
+
 ## Configurations
 
 ### Fine-tuning
@@ -105,8 +131,18 @@ with masked mean reported as the main setting.
 
 ## Fine-tuned checkpoint
 
-The fine-tuned ARBERT weights are about 650 MB, so they are not stored in git. They are published as a
-separate download, and the link is added here when that release is finalised.
+The weights are about 650 MB, so they are not stored in git. They are attached to the release
+[`v1.0-arbert-checkpoint`](https://github.com/ahmedtalatresha/arbert-contextual-embedding-quality/releases/tag/v1.0-arbert-checkpoint)
+as `arabert-finetuned-targe.zip` (602 MB): `model.safetensors` (651,404,276 bytes), `config.json`,
+`tokenizer.json`, `tokenizer_config.json` and `training_args.bin`. Load it with
+`AutoTokenizer.from_pretrained(dir)` and `AutoModelForSequenceClassification.from_pretrained(dir)`.
+
+**Which model this is, stated plainly.** This is the checkpoint the fine-tuned embeddings of the
+20 per cent run were computed from; that run's own `checkpoint_info.json` records this directory as
+its source. It is not the model behind the paper's final fine-tuned numbers. Those come from the
+three-seed full-corpus run of 19 December 2026, whose checkpoints were trained inside the notebook
+session and are not separately published; what survives from that run is its embeddings and its
+predictions, which `code/revision/` consumes.
 
 ## Citation
 
