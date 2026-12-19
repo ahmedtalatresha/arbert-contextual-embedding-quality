@@ -1,0 +1,100 @@
+{
+  "tfidf": {
+    "vectorizer": "TfidfVectorizer",
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "fit_on": "training split only; validation and test are transformed with the fitted vectorizer"
+  },
+  "classical_models": [
+    {
+      "name": "KNN_cosine_l2",
+      "estimator": "KNeighborsClassifier(metric='cosine')",
+      "preprocessing": "L2 row normalisation"
+    },
+    {
+      "name": "KNN_euclidean_standardised",
+      "estimator": "KNeighborsClassifier()",
+      "preprocessing": "StandardScaler fitted on training"
+    },
+    {
+      "name": "DecisionTree",
+      "estimator": "DecisionTreeClassifier(random_state=42)"
+    },
+    {
+      "name": "ExtraTrees",
+      "estimator": "ExtraTreesClassifier(random_state=42)"
+    },
+    {
+      "name": "RandomForest",
+      "estimator": "RandomForestClassifier(random_state=42)"
+    },
+    {
+      "name": "HistGradientBoosting",
+      "estimator": "HistGradientBoostingClassifier(random_state=42)"
+    },
+    {
+      "name": "LGBM",
+      "estimator": "LGBMClassifier(random_state=42, verbose=-1)"
+    },
+    {
+      "name": "XGB",
+      "estimator": "XGBClassifier(use_label_encoder=False, eval_metric='logloss', random_state=42)"
+    },
+    {
+      "name": "SVM",
+      "estimator": "SVC(random_state=42, kernel='linear')",
+      "preprocessing": "StandardScaler fitted on training"
+    },
+    {
+      "name": "ElasticNet_regression_rounded",
+      "estimator": "ElasticNet(alpha=0.1, l1_ratio=0.5, random_state=42, max_iter=1000)",
+      "preprocessing": "StandardScaler; predictions rounded and clipped to [0, 4]"
+    },
+    {
+      "name": "ElasticNet_logistic",
+      "estimator": "LogisticRegression(penalty='elasticnet', solver='saga', l1_ratio=0.5, C=1.0, max_iter=3000, n_jobs=-1)",
+      "preprocessing": "StandardScaler fitted on training"
+    }
+  ],
+  "neural_models": {
+    "names": [
+      "MLP",
+      "CNN",
+      "LSTM",
+      "BiLSTM",
+      "GRU",
+      "BiGRU",
+      "Transformer"
+    ],
+    "epochs": 30,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "cross-entropy",
+    "input": "the representation under test: TF-IDF vectors, frozen ARBERT embeddings, or fine-tuned ARBERT embeddings"
+  },
+  "pooling": {
+    "options": [
+      "unmasked",
+      "masked",
+      "cls"
+    ],
+    "reported_main": "masked"
+  },
+  "seeds": [
+    42,
+    7,
+    2024
+  ],
+  "metrics": [
+    "accuracy",
+    "macro_f1",
+    "precision_macro",
+    "recall_macro",
+    "precision_weighted",
+    "recall_weighted"
+  ]
+}
