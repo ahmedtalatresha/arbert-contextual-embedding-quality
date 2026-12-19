@@ -1,0 +1,7 @@
+{
+ "test_fingerprint": "abf0ba482bcefdc4d71a116d68101b7f",
+ "n_test": 15829,
+ "method": "md5 of the ordered test documents joined by U+0001 plus '|<n_test>', texts as str()",
+ "corpus": "arabic_dataset_classifiction.csv (111,728 rows; 2,939 without text dropped; 3,263 exact duplicates removed -> 105,526)",
+ "split": "sklearn train_test_split, test_size=0.30 then 0.50, random_state=42, stratified on target"
+}
