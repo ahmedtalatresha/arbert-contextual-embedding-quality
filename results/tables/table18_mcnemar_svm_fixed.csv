@@ -1,0 +1,4 @@
+comparison,acc_first,acc_second,difference_pp,first_wrong_second_right,first_right_second_wrong,n_discordant,chi_square_continuity,p_chi_square,p_exact,p_holm,significant_at_0_05_holm
+TF-IDF + SVM vs Frozen ARBERT + SVM,95.6,95.02,-0.58,280,372,652,12.7,0.00036547567451251727,0.0003580695691567003,0.0003580695691567003,yes
+TF-IDF + SVM vs Fine-tuned ARBERT + SVM,95.6,96.66,1.07,365,196,561,50.31,1.3126813424131967e-12,8.89015765447988e-13,1.778031530895976e-12,yes
+Frozen ARBERT + SVM vs Fine-tuned ARBERT + SVM,95.02,96.66,1.65,451,190,641,105.46,9.682232850439943e-25,2.055073155908135e-25,6.1652194677244045e-25,yes

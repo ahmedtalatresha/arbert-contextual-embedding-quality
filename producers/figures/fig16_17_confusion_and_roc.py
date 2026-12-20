@@ -7,10 +7,11 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.linewidth':
 CL=['Culture','Diverse','Economy','Politics','Sports']
 KEYS=[('tfidf','TF-IDF + BiLSTM'),('frozen','Frozen ARBERT + BiLSTM'),('finetuned','Fine-tuned ARBERT + LSTM')]
 COL=['#0072B2','#E69F00','#009E73','#CC79A7','#56B4E9']
-src=Path('/downloads/k10_out'); out=Path('/downloads/figures_17_18')
+ROOT=Path(__file__).resolve().parents[2]
+src=ROOT/'producers'/'tables'; out=ROOT/'figures'; out.mkdir(exist_ok=True)
 D={k:np.load(src/('fit_%s.npz'%k)) for k,_ in KEYS}
 
-# Figure 17: confusion matrices
+# Figure 16: confusion matrices
 fig,axes=plt.subplots(1,3,figsize=(11,3.6))
 for ax,(k,label) in zip(axes,KEYS):
     z=D[k]; y=z['y_test'].astype(int); pred=z['pred'].astype(int) if 'pred' in z.files else z['probs'].argmax(1)
@@ -27,10 +28,10 @@ for ax,(k,label) in zip(axes,KEYS):
     ax.set_xlabel('Predicted',fontweight='bold'); ax.set_ylabel('True',fontweight='bold')
     ax.set_title('%s\naccuracy %.2f%%' % (label, 100*np.trace(C)/C.sum()),fontsize=9,fontweight='bold')
 fig.tight_layout()
-for ext in ('png','pdf'): fig.savefig(out/('figure17_confusion_matrices.%s'%ext))
+for ext in ('png','pdf'): fig.savefig(out/('figure16_confusion_matrices.%s'%ext))
 plt.close(fig)
 
-# Figure 18: one-vs-rest ROC with class names
+# Figure 17: one-vs-rest ROC with class names
 fig,axes=plt.subplots(1,3,figsize=(11,3.6))
 for ax,(k,label) in zip(axes,KEYS):
     z=D[k]; y=z['y_test'].astype(int); P=z['probs']
@@ -54,6 +55,6 @@ for ax,(k,label) in zip(axes,KEYS):
     ax.legend(frameon=False,fontsize=6.5,loc='lower right')
     ax.set_xlim(-0.01,1.01); ax.set_ylim(-0.01,1.02)
 fig.tight_layout()
-for ext in ('png','pdf'): fig.savefig(out/('figure18_roc_per_class.%s'%ext))
+for ext in ('png','pdf'): fig.savefig(out/('figure17_roc_per_class.%s'%ext))
 plt.close(fig)
 print('drawn')

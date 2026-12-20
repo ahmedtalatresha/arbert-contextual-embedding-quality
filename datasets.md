@@ -18,7 +18,7 @@ corpus and the model weights are on Kaggle.
 
 Figures 15 to 18 - bootstrap intervals, the forest plot, the confusion matrices and the per-class
 precision and recall - come from the statistics notebook and will be added to the results package as a
-new version. [`figures-17-18-confusion-matrices-and-statistical-comparison/`](figures-17-18-confusion-matrices-and-statistical-comparison/)
+new version. [`statistical-analysis/`](statistical-analysis/)
 holds their README until then.
 
 ## Not published at all

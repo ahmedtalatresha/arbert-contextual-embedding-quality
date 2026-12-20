@@ -30,23 +30,6 @@ def pretty(rep, clf):
     return label + ' + ' + clf
 
 
-# Figure 8: ranked accuracy, all 47 combinations
-srt = sorted(rows, key=lambda r: r['accuracy'])
-fig, ax = plt.subplots(figsize=(7.0, 12.6))
-ys = np.arange(len(srt))
-ax.barh(ys, [r['accuracy'] * 100 for r in srt], color=[COL[r['representation']] for r in srt],
-        edgecolor='black', linewidth=0.4, height=0.72)
-for y, r in zip(ys, srt):
-    ax.text(r['accuracy'] * 100 + 0.25, y, '%.2f' % (r['accuracy'] * 100), va='center', fontsize=5.6)
-ax.set_yticks(ys)
-ax.set_yticklabels([pretty(r['representation'], r['classifier']) for r in srt], fontsize=6.2, fontweight='bold')
-ax.set_xlabel('Test accuracy (%)')
-ax.set_xlim(0, 102)
-ax.grid(axis='x', linewidth=0.4, alpha=0.4); ax.set_axisbelow(True)
-for s in ('top', 'right'):
-    ax.spines[s].set_visible(False)
-save(fig, 'figure08_ranked_accuracy')
-
 # Figure 9: mean of the metrics per representation (accuracy and macro-F1 available here)
 fig, ax = plt.subplots(figsize=(6.0, 3.2))
 metrics = [('accuracy', 'Accuracy'), ('macro_f1', 'Macro-F1')]
@@ -92,57 +75,7 @@ for s_ in ('top', 'right'):
     ax.spines[s_].set_visible(False)
 save(fig, 'figure10_mean_accuracy')
 
-# Figure 11: top five per representation
-fig, ax = plt.subplots(figsize=(7.4, 3.0))
-width = 0.26
-for j, (rep, label) in enumerate(REPS):
-    top = sorted([r for r in rows if r['representation'] == rep], key=lambda r: -r['accuracy'])[:5]
-    xs = np.arange(len(top)) + (j - 1) * width
-    ax.bar(xs, [r['accuracy'] * 100 for r in top], width, color=COL[rep], edgecolor='black',
-           linewidth=0.4, label=label)
-    for x, r in zip(xs, top):
-        ax.text(x, 1.0, r['classifier'], rotation=90, ha='center', va='bottom', fontsize=5.6,
-                color='white', fontweight='bold')
-        ax.annotate('%.2f' % (r['accuracy'] * 100), (x, r['accuracy'] * 100), textcoords='offset points',
-                    xytext=(0, 1.5), ha='center', va='bottom', fontsize=5)
-ax.set_xticks(np.arange(5)); ax.set_xticklabels(['1st', '2nd', '3rd', '4th', '5th'], fontweight='bold')
-ax.set_ylabel('Test accuracy (%)'); ax.set_ylim(0, 108)
-ax.grid(axis='y', linewidth=0.4, alpha=0.4); ax.set_axisbelow(True)
-ax.legend(frameon=False, ncol=3, loc='lower center', bbox_to_anchor=(0.5, -0.30), fontsize=7)
-for s in ('top', 'right'):
-    ax.spines[s].set_visible(False)
-save(fig, 'figure11_top5_by_representation')
-
-# Figure 12: accuracy versus macro-F1
-fig, ax = plt.subplots(figsize=(4.6, 4.0))
-for rep, label in REPS:
-    sub = [r for r in rows if r['representation'] == rep]
-    ax.scatter([r['accuracy'] * 100 for r in sub], [r['macro_f1'] * 100 for r in sub], s=18,
-               color=COL[rep], edgecolor='black', linewidth=0.3, label=label)
-ax.set_xlabel('Test accuracy (%)'); ax.set_ylabel('Macro-F1 (%)')
-ax.legend(frameon=False, fontsize=7)
-ax.grid(linewidth=0.4, alpha=0.4); ax.set_axisbelow(True)
-for s in ('top', 'right'):
-    ax.spines[s].set_visible(False)
-save(fig, 'figure12_accuracy_vs_f1')
-
-# Figure 13: accuracy distribution by representation
-fig, ax = plt.subplots(figsize=(5.6, 3.2))
-data = [[r['accuracy'] * 100 for r in rows if r['representation'] == rep] for rep, _ in REPS]
-bp = ax.boxplot(data, labels=[lbl for _, lbl in REPS], patch_artist=True, widths=0.5,
-                flierprops=dict(marker='o', markersize=3, markerfacecolor='0.4', markeredgewidth=0))
-for patch, (rep, _) in zip(bp['boxes'], REPS):
-    patch.set_facecolor(COL[rep]); patch.set_alpha(0.75); patch.set_edgecolor('black'); patch.set_linewidth(0.6)
-for med in bp['medians']:
-    med.set_color('black'); med.set_linewidth(0.9)
-ax.set_ylabel('Test accuracy (%)')
-ax.tick_params(axis='x', labelsize=7.5)
-ax.grid(axis='y', linewidth=0.4, alpha=0.4); ax.set_axisbelow(True)
-for s in ('top', 'right'):
-    ax.spines[s].set_visible(False)
-save(fig, 'figure13_accuracy_distribution')
-
-# Figure 14: metric profile of the best classifier overall
+# Figure 13: metric profile of the best classifier overall
 best = max(rows, key=lambda r: r['accuracy'])
 fig, ax = plt.subplots(figsize=(4.4, 3.0))
 vals = [best['accuracy'] * 100, best['macro_f1'] * 100]
@@ -154,5 +87,5 @@ ax.set_title(pretty(best['representation'], best['classifier']), fontweight='bol
 ax.grid(axis='y', linewidth=0.4, alpha=0.4); ax.set_axisbelow(True)
 for s in ('top', 'right'):
     ax.spines[s].set_visible(False)
-save(fig, 'figure14_best_classifier_profile')
+save(fig, 'figure13_best_classifier_profile')
 print('done')

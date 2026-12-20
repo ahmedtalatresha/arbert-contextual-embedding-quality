@@ -20,7 +20,7 @@ def save(fig, name):
 rows = list(csv.DictReader(open(OUT + 'all_results_full_corpus.csv')))
 for r in rows:
     r['accuracy'] = float(r['accuracy']); r['macro_f1'] = float(r['macro_f1'])
-# ---- Figure 13: distribution per representation, broken axis, outliers kept and named --------------
+# ---- Figure 12: distribution per representation, broken axis, outliers kept and named --------------
 fig, (ax_hi, ax_lo) = plt.subplots(2, 1, figsize=(6.2, 4.6), sharex=True,
                                    gridspec_kw=dict(height_ratios=[3.0, 1.0], hspace=0.08))
 REPS = [('tfidf', 'TF-IDF'), ('frozen', 'frozen ARBERT'), ('finetuned', 'fine-tuned ARBERT')]
@@ -54,4 +54,4 @@ for ax in (ax_hi, ax_lo):
 ax_hi.spines['bottom'].set_visible(False)
 ax_hi.tick_params(axis='x', which='both', bottom=False, labelbottom=False)
 ax_lo.spines['top'].set_visible(True)
-save(fig, 'figure13_accuracy_distribution')
+save(fig, 'figure12_accuracy_distribution')

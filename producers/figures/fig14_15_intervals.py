@@ -1,8 +1,12 @@
+from pathlib import Path
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':6.5,'axes.linewidth':0.8,'savefig.dpi':1200,'savefig.bbox':'tight','pdf.fonttype':42,'ps.fonttype':42})
-df=pd.read_csv('/downloads/figures_final/bootstrap_available_configs.csv')
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'figures'
+OUT.mkdir(exist_ok=True)
+df=pd.read_csv(ROOT/'producers'/'tables'/'bootstrap_available_configs.csv')
 def parse(k):
     p=k.split('|')
     if p[0]=='finetuned': return 'finetuned', p[1], p[2].replace('seed','')
@@ -18,7 +22,7 @@ d=d.sort_values(['order','clf','accuracy'],ascending=[True,True,False]).reset_in
 COL={'tfidf':'#0072B2','frozen':'#E69F00','finetuned':'#009E73'}
 REPL={'tfidf':'TF-IDF','frozen':'Frozen ARBERT','finetuned':'Fine-tuned ARBERT'}
 print(len(d),'estimates')
-# Figure 15
+# Figure 14
 fig,ax=plt.subplots(figsize=(5.2,4.0))
 x=0; xs=[];labels=[]
 for rep in ['tfidf','frozen','finetuned']:
@@ -35,9 +39,9 @@ for s in ('top','right'): ax.spines[s].set_visible(False)
 ax.legend(handles=[Patch(facecolor=COL[k],edgecolor='black',label=REPL[k]) for k in ('tfidf','frozen','finetuned')],
           loc='upper center', bbox_to_anchor=(0.5,1.13), ncol=3, frameon=False, fontsize=6.5)
 fig.tight_layout()
-for ext in ('png','pdf'): fig.savefig('/downloads/figures_15_16/figure15_bootstrap_intervals.%s'%ext)
+for ext in ('png','pdf'): fig.savefig(OUT/('figure14_bootstrap_intervals.%s'%ext))
 plt.close(fig)
-# Figure 16 forest
+# Figure 15 forest
 fig,ax=plt.subplots(figsize=(5.2,4.6))
 y=0; ys=[];ylab=[]
 for rep in ['finetuned','frozen','tfidf']:
@@ -53,7 +57,7 @@ for s in ('top','right'): ax.spines[s].set_visible(False)
 ax.legend(handles=[Patch(facecolor=COL[k],edgecolor='black',label=REPL[k]) for k in ('finetuned','frozen','tfidf')],
           loc='upper center', bbox_to_anchor=(0.5,1.06), ncol=3, frameon=False, fontsize=6.5)
 fig.tight_layout()
-for ext in ('png','pdf'): fig.savefig('/downloads/figures_15_16/figure16_forest_plot.%s'%ext)
+for ext in ('png','pdf'): fig.savefig(OUT/('figure15_forest_plot.%s'%ext))
 plt.close(fig)
-print('wrote 15 and 16')
+print('wrote 14 and 15')
 print(d[d.rep=='finetuned'][['label','accuracy','ci_low','ci_high']].to_string())

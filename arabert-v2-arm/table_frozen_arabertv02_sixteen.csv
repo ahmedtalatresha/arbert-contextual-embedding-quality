@@ -1,0 +1,17 @@
+model,config,val_accuracy,test_accuracy,macro_f1
+LSTM,"LSTM",0.9635,0.9659,0.9565
+MLP,"MLP",0.9629,0.9647,0.9553
+GRU,"GRU",0.9639,0.9642,0.9541
+BiGRU,"BiGRU",0.9628,0.9642,0.9543
+BiLSTM,"BiLSTM",0.9637,0.9637,0.9539
+Transformer,"Transformer",0.9604,0.9620,0.9516
+LGBM,"LGBM",0.9550,0.9599,0.9490
+CNN,"CNN",0.9590,0.9595,0.9485
+HistGradientBoosting,"HistGradientBoosting",0.9555,0.9594,0.9484
+XGB,"XGB",0.9568,0.9590,0.9480
+KNN,"euclidean-standardised",0.9544,0.9585,0.9471
+SVM,"SVC linear",0.9515,0.9539,0.9420
+RandomForest,"RandomForest",0.9469,0.9495,0.9358
+ExtraTrees,"ExtraTrees",0.9453,0.9476,0.9334
+DecisionTree,"DecisionTree",0.8603,0.8577,0.8252
+ElasticNet,"ElasticNet regression rounded",0.7222,0.7177,0.6546

@@ -1,0 +1,49 @@
+Configuration,Accuracy (%),macro-F1 (%),Accuracy minus macro-F1 (pp)
+Frozen ARBERT + DecisionTree,84.74,81.14,3.60
+TF-IDF + DecisionTree,87.43,84.08,3.35
+Fine-tuned ARBERT + ElasticNet,94.12,92.45,1.67
+TF-IDF + RandomForest,94.36,92.81,1.55
+Frozen ARBERT + ExtraTrees,94.54,93.05,1.49
+TF-IDF + ExtraTrees,94.92,93.49,1.43
+Frozen ARBERT + RandomForest,94.71,93.32,1.39
+TF-IDF + Transformer,95.07,93.69,1.38
+TF-IDF + CNN,95.26,93.93,1.33
+TF-IDF + XGBoost,95.25,93.93,1.32
+TF-IDF + HistGradientBoosting,95.37,94.07,1.30
+Frozen ARBERT + SVM,95.02,93.75,1.27
+TF-IDF + LightGBM,95.47,94.21,1.26
+TF-IDF + SVM,95.60,94.36,1.24
+TF-IDF + ElasticNet,95.48,94.24,1.24
+TF-IDF + GRU,95.53,94.29,1.24
+Frozen ARBERT + KNN,95.44,94.22,1.22
+Frozen ARBERT + HistGradientBoosting,95.47,94.25,1.22
+TF-IDF + LSTM,95.60,94.38,1.22
+TF-IDF + BiGRU,95.60,94.39,1.21
+TF-IDF + BiLSTM,95.63,94.43,1.20
+Frozen ARBERT + XGBoost,95.60,94.41,1.19
+Frozen ARBERT + LightGBM,95.58,94.40,1.18
+TF-IDF + MLP,95.54,94.37,1.17
+Frozen ARBERT + CNN,95.72,94.57,1.15
+Frozen ARBERT + ElasticNet,95.82,94.69,1.13
+Frozen ARBERT + Transformer,95.94,94.86,1.08
+Fine-tuned ARBERT + DecisionTree,95.94,94.87,1.07
+Frozen ARBERT + BiGRU,96.11,95.04,1.07
+Frozen ARBERT + BiLSTM,96.18,95.13,1.05
+Frozen ARBERT + GRU,96.18,95.13,1.05
+Frozen ARBERT + MLP,96.28,95.25,1.03
+Frozen ARBERT + LSTM,96.34,95.33,1.01
+Fine-tuned ARBERT + SVM,96.51,95.55,0.96
+Fine-tuned ARBERT + CNN,96.72,95.82,0.90
+Fine-tuned ARBERT + Transformer,96.74,95.84,0.90
+Fine-tuned ARBERT + ExtraTrees,96.77,95.89,0.88
+Fine-tuned ARBERT + HistGradientBoosting,96.78,95.90,0.88
+Fine-tuned ARBERT + XGBoost,96.80,95.92,0.88
+Fine-tuned ARBERT + KNN,96.75,95.87,0.88
+Fine-tuned ARBERT + MLP,96.77,95.89,0.88
+Fine-tuned ARBERT + BiGRU,96.79,95.91,0.88
+Fine-tuned ARBERT + LightGBM,96.81,95.94,0.87
+Fine-tuned ARBERT + RandomForest,96.80,95.93,0.87
+Fine-tuned ARBERT + LSTM,96.85,95.98,0.87
+Fine-tuned ARBERT + BiLSTM,96.83,95.96,0.87
+Fine-tuned ARBERT + GRU,96.83,95.96,0.87
+TF-IDF + KNN,33.46,32.62,0.84
