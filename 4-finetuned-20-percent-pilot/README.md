@@ -8,7 +8,7 @@ the pilot checkpoint is the one that can be published as a single downloadable f
 
 | Item | Where |
 | --- | --- |
-| Pilot checkpoint | [Release v1.0-arbert-checkpoint](https://github.com/ahmedtalatresha/arbert-contextual-embedding-quality/releases/tag/v1.0-arbert-checkpoint), asset `arabert-finetuned-targe.zip`, 602 MB. Fine-tuned on the 20 per cent sample, 10 epochs, best checkpoint by validation loss. |
+| Pilot checkpoint | 602 MB, attached to this repository's release `v1.0-arbert-checkpoint`; the link is in [`../datasets.md`](../datasets.md). Fine-tuned on the 20 per cent sample, 10 epochs, best checkpoint by validation loss. |
 
 ## Notebooks
 

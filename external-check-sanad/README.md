@@ -7,8 +7,8 @@ three arms (TF-IDF, frozen ARBERT, fine-tuned ARBERT), one downstream architectu
 
 ## Corpus
 
-[SANAD](https://www.kaggle.com/datasets/haithemhermessi/sanad-dataset) on Kaggle, public. It is not
-redistributed here.
+SANAD, public on Kaggle; [`../datasets.md`](../datasets.md) carries the link. It is not redistributed
+here.
 
 ## Status
 

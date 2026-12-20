@@ -8,9 +8,8 @@ document text is stored here.
 `arabic_dataset_classifiction.csv`, 302 MB, two columns: `text` and `targe` (the label, 0-4).
 
 **The file is not in this repository.** It is over GitHub's 100 MB limit and does not belong in git.
-It is published on Kaggle: https://www.kaggle.com/datasets/ahmedresha/arabic-news-corpus-deduplicated-105526
-(the distributed file and the deduplicated copy). Any path in this tree that names
-`arabic_dataset_classifiction.csv` means the Kaggle copy.
+It is published on Kaggle; [`../datasets.md`](../datasets.md) carries the link. Any path in this tree
+that names `arabic_dataset_classifiction.csv` means the Kaggle copy.
 
 ## What was done to it
 
@@ -50,6 +49,8 @@ joined by U+0001, followed by `|<n_test>`. Every run asserted it.
 | `build_split.py` | Rebuilds all of the above from the corpus CSV and asserts the sizes and the fingerprint. |
 | `audit/` | The three corpus audits: exact duplicates, near duplicates, label distribution. |
 | `eda/` | The notebook behind the descriptive statistics and figures 2 to 4. |
+| `build/` | The notebook that builds the deduplicated corpus and the split. |
+| `truncation/` | The truncation-share notebook and the token-counting script. |
 | `eda_stats.json` | Those statistics: corpus totals, per-class counts and length statistics. |
 
 ## Rebuilding it
