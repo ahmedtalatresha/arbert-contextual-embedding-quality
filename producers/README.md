@@ -32,7 +32,7 @@ Each figure script writes to `/downloads/figures_final/` or `/downloads/figures_
 | 13 Accuracy distribution | `figures/fig13_accuracy_distribution.py` | includes the removal of the stray "axis broken" annotation |
 | 15, 16 Intervals and forest plot | `figures/fig15_16_intervals.py` | twenty-four estimates: 9 + 9 classical, 6 fine-tuned (three seeds each) |
 | 17, 18 Confusion matrices and ROC | `figures/fig17_18_confusion_and_roc.py` | |
-| 19 Projection | none needed | already in the repo: `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 writes `figure_projection_2d`; cells 6 and 7 compute the probe accuracies and the silhouette and Davies-Bouldin values |
+| 19 Projection | none needed | already in the repo: `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 writes `figure_projection_2d`, committed as `figures/figure19.png`; cells 6 and 7 compute the probe accuracies and the silhouette and Davies-Bouldin values. It cannot be re-run from the published data until the truncated frozen embedding file is re-uploaded; `figures/README.md` says so |
 
 Two cautions. `fig09_10_14_mean_and_profile.py` also contains the notebook-era versions of figures 8,
 12 and 13, which are superseded: do not let it overwrite those three. `fig11_top5_by_representation.py`
