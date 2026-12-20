@@ -18,9 +18,9 @@ Run the table producer with `python3 producers/tables/build_tables.py OUT_DIR`. 
 | 12 | `figures/fig12_accuracy_distribution.py` | Broken-axis distribution with named outliers; no stale duplicate implementation remains. |
 | 14–15 | `figures/fig14_15_intervals.py` | Per-configuration accuracy intervals and forest plot for 24 configurations, from the committed bootstrap CSV. |
 | 16–17 | `figures/fig16_17_confusion_and_roc.py` and `statistical-analysis/` | Confusion matrices and one-versus-rest ROC curves from the committed prediction arrays. |
-| 18 | `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 | Projection saved as `figures/figure18.png`. The source notebook needs the full frozen embedding file to rerun. |
+| 18 | `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 | Projection saved as `figures/manuscript/Figure18.png`. The source notebook needs the full frozen embedding file to rerun. |
 
-The former top-five-by-representation chart and accuracy-versus-macro-F1 scatter have no matching figure in the current paper. They remain unnumbered under `figures/supplementary/`; their scripts write to `/downloads/figures_final/supplementary/`. The duplicate old renderers for Figures 8, 12 and 13 were removed from the grouped scripts.
+The former top-five-by-representation chart and accuracy-versus-macro-F1 scatter have no matching figure in the current paper. Their renders were removed from `figures/`; their scripts still write to `/downloads/figures_final/supplementary/`. The duplicate old renderers for Figures 8, 12 and 13 were removed from the grouped scripts.
 
 ## Tables
 
