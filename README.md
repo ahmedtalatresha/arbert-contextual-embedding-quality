@@ -5,30 +5,51 @@ manuscript computers-4793413): a controlled comparison of TF-IDF, frozen ARBERT 
 representations across sixteen classical and neural classifiers for 5-class Modern Standard Arabic
 news classification.
 
-Each directory produces one part of the paper, and the notebook in it is the one that produced it.
+## Start here
+
+[`pipeline/pipeline-arbert-end-to-end.ipynb`](pipeline/pipeline-arbert-end-to-end.ipynb) is an overview
+of the whole path in one file: corpus and split, the three representations, the classifier bank, the
+metrics, every stage in run order.
+
+It is an overview, not the source of the results. **The numbers reported in the paper come from the
+per-representation notebooks listed below, not from this notebook.** Read it to see the shape of the
+study; run the notebooks in `1-tfidf/`, `2-frozen-arbert/` and `3-finetuned-full-corpus/` to reproduce
+the tables.
 
 ## Index
 
-Start with [`pipeline/pipeline-arbert-end-to-end.ipynb`](pipeline/pipeline-arbert-end-to-end.ipynb):
-one notebook, every stage in run order, the entry point if you want to read one file.
-
 | Directory | What it produces |
 | --- | --- |
-| [`pipeline/`](pipeline/) | The end-to-end notebook: every stage in run order. |
-| [`corpus-deduplicated-105526/`](corpus-deduplicated-105526/) | The corpus build and the partition every result rests on: `split.json`, the split indices, the duplicate lists, the three audits, the EDA statistics and the truncation counts. Figures 2 to 4 come from here. |
-| [`1-tfidf/`](1-tfidf/) | The fitted TF-IDF vectorizer and the notebooks behind the TF-IDF rows: nine classical, seven neural. The same classical notebook also produces the frozen classical rows. |
-| [`2-frozen-arbert/`](2-frozen-arbert/) | The frozen encoder's neural grid and the three-pooling comparison. |
-| [`3-finetuned-full-corpus/`](3-finetuned-full-corpus/) | The three-seed fine-tuning on the full training split, the seed-source classical bank, and the neural grid on the seed sources. The arm behind the paper's numbers. |
-| [`4-finetuned-20-percent-pilot/`](4-finetuned-20-percent-pilot/) | The 20 per cent pilot: the original fine-tuning and evaluation notebooks. Feeds no number in the paper. |
+| [`corpus-deduplicated-105526/`](corpus-deduplicated-105526/) | The deduplicated corpus and its partition: `build/build-deduplicated-corpus-with-splits.ipynb` builds the corpus and the split; `build_split.py` verifies it. Also `split.json` and the indices, the three audits in `audit/`, the statistics in `eda_stats.json` and the notebook in `eda/` behind figures 2 to 4, and the truncation counts in `truncation/`. |
+| [`1-tfidf/`](1-tfidf/) | The TF-IDF representation. `build/build-tfidf-vectorizer-artifact.ipynb` fits the vectorizer in `tfidf_vectorizer.pkl`; `classical/evaluation-classical-ml-and-dl-tf-idf-first-run.ipynb` produces the nine TF-IDF classical rows (Table 5, `table05_tfidf_classical.csv`) and the frozen classical rows in the same pass; `deep/evaluation-dl-tfidf-neural-predictions.ipynb` produces the seven TF-IDF neural rows and the predicted labels used in the paired tests. |
+| [`2-frozen-arbert/`](2-frozen-arbert/) | The frozen-ARBERT representation. `deep/evaluation-dl-frozen-neural-predictions.ipynb` produces the frozen neural rows (Table 6, `table06_frozen_sixteen.csv`) and their prediction dump; `pooling/evaluation-pooling-comparison.ipynb` produces the three-pooling comparison. |
+| [`3-finetuned-full-corpus/`](3-finetuned-full-corpus/) | The fine-tuned representation behind the paper's numbers. `training/train-fine-tuned-arbert-full-corpus-three-seeds.ipynb` trains the three seeds and writes the checkpoints and embeddings; `classical/` produces the seed-source classical rows (the bank, the SVM and the elastic-net pair); `deep/evaluation-dl-fine-tuned-arbert-three-seeds.ipynb` produces the seed means and standard deviations of the neural rows (Table 7, `table07_finetuned_sixteen.csv`). |
+| [`4-finetuned-20-percent-pilot/`](4-finetuned-20-percent-pilot/) | The 20 per cent pilot: its original fine-tuning and evaluation notebooks. |
 | [`figures/`](figures/) | Figures 1 to 14 as PNG and vector PDF, at their manuscript numbers. |
-| [`figures-17-18-confusion-matrices-and-statistical-comparison/`](figures-17-18-confusion-matrices-and-statistical-comparison/) | The confusion-matrix and ROC notebook. Figures 15 to 18 land here when the statistics run finishes. |
-| [`results/`](results/) | The forty-eight-row result table, the per-configuration metrics, the per-class derivation, Tables 5 to 10 as CSV and XLSX, and the notebook that assembles the tables. |
+| [`figures-17-18-confusion-matrices-and-statistical-comparison/`](figures-17-18-confusion-matrices-and-statistical-comparison/) | `figures-confusion-matrices-and-roc.ipynb`, which produces the confusion matrices and the ROC comparison; the rendered files land here when the statistics run finishes. |
+| [`results/`](results/) | The forty-eight-row result table, the per-configuration metrics, the per-class derivation, and Tables 5 to 10 as CSV and XLSX, with `read-results-tables.ipynb` assembling the tables. |
 | [`ablation/`](ablation/) | The preprocessing ablation. |
 | [`analysis/`](analysis/) | The separability and alpha-sensitivity probe. |
 | [`datasets/`](datasets/) | The build of the published embeddings dataset. |
+| [`pipeline/`](pipeline/) | The end-to-end overview named at the top. |
 | [`external-check-sanad/`](external-check-sanad/) | The external check of the central comparison on a second Arabic corpus. |
 | [`word2vec-arm/`](word2vec-arm/) | The Word2Vec ablation arm on the paper split. |
 | [`datasets.md`](datasets.md) | Every dataset, model file and large artifact, with its size and its link. |
+
+## The corpus build: which artefact is authoritative
+
+`corpus-deduplicated-105526/build/build-deduplicated-corpus-with-splits.ipynb` is the builder: it reads
+the raw corpus file inside Kaggle, drops the rows with no text, removes the exact duplicates, writes
+the deduplicated corpus and draws the stratified 70/15/15 split.
+
+`corpus-deduplicated-105526/build_split.py` is the verification step, not an alternative builder: it
+rebuilds the indices from the distributed CSV, asserts the three split sizes and the test fingerprint,
+and writes the index files committed here. If the two ever disagree, the assertion fails.
+
+## The 20 per cent pilot
+
+`4-finetuned-20-percent-pilot/` belongs to the separate pilot study that preceded this paper. It feeds
+nothing in this paper: no reported table or figure depends on it.
 
 ## What is not in the repository
 
