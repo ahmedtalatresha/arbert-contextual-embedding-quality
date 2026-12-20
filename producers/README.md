@@ -37,3 +37,7 @@ The former top-five-by-representation chart and accuracy-versus-macro-F1 scatter
 | 18 | `results/tables/table18_mcnemar_svm_fixed.csv` | Fixed-SVM paired tests with Holm correction. |
 
 Tables 1–7 have no generated result-table artifact in this repository. Table 12 is partial; Table 16 is complete from committed source rows. The exact availability notes and values are in [`../results/README.md`](../results/README.md).
+
+## Test labels
+
+`tables/y_test.npy` is the test-set label vector, `int64` of length 15,829, and `tables/y_test.csv` holds the same values under a `label` header, one integer per line. Both are in the same document order as the `y_test` and `pred` arrays stored in `tables/fit_*.npz`, so a stored accuracy can be recomputed as `mean(y_test == pred)` without opening the archives for the labels. Class counts: 0 = 2009 (Culture), 1 = 2395 (Diverse), 2 = 2054 (Economy), 3 = 2967 (Politics), 4 = 6404 (Sports).
