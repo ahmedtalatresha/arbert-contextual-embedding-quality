@@ -52,7 +52,7 @@ Verification against the manuscript, cell for cell:
 | Table | Rows built | Rows in the paper | Differences |
 | --- | --- | --- | --- |
 | 5 TF-IDF, sixteen classifiers | 16 | 16 | none in any value; three rows with equal accuracy print in a different order |
-| 6 Frozen, sixteen | 16 | 16 | none in any value; two rows with equal accuracy print in a different order |
+| 6 Frozen, sixteen | 16 | 16 | none |
 | 7 Fine-tuned, sixteen | 16 | 16 | none |
 | 8 Representation summary | 6 | 6 | none |
 | 9 Accuracy across representations | 8 | 8 | none |
@@ -78,6 +78,8 @@ These are the corrections made in the commit that added this directory:
   the paper's Table 9 prints eight and leaves ElasticNet out.
 - `results/tables/table10_frozen_vs_finetuned.csv` had sixteen classifier rows including ElasticNet;
   the paper's Table 10 prints fifteen and leaves ElasticNet out, while its Mean (16) row still includes it.
+- `results/tables/table06_frozen_sixteen.csv` printed GRU before BiLSTM on their tie at 0.9618 and
+  0.9513. It now prints BiLSTM first, as the manuscript does; `TIE_ORDER` in the script keeps it that way.
 - `results/tables/table11_per_class.csv` is new; it had no file before.
 
 ## Gaps

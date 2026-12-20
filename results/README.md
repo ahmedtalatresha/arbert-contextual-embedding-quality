@@ -9,7 +9,7 @@ The result files every table and figure in the paper is drawn from.
 | `classical_precision_recall.csv` | Macro precision and recall for the forty-four classical configurations, with every accuracy reproduced from the stored predictions to better than 1e-9. Per-class scores are in `tables/table11_per_class.csv`. |
 | `tables/table05_tfidf_classical.csv` ... `tables/table10_frozen_vs_finetuned.csv` | Tables 5 to 10 as CSV, one file each, matching the manuscript cell for cell. |
 | `tables/table11_per_class.csv` | Table 11: per-class precision, recall, F1 and support for the winning configuration of each representation, with the macro AUC. Derived from the stored per-document predictions by [`../producers/tables/build_tables.py`](../producers/tables/build_tables.py). |
-| `tables/manuscript_tables.xlsx` | Tables 5 to 10 as one workbook, one sheet each. It predates the corrections above and has not been rebuilt from the CSVs. |
+| `tables/manuscript_tables.xlsx` | Tables 5 to 11 as one workbook, one sheet each, built from the seven CSVs above so the workbook and the CSVs agree cell for cell. |
 
 The per-seed training reports sit with the arm they belong to:
 [`../3-finetuned-full-corpus/results/per_seed/`](../3-finetuned-full-corpus/results/per_seed/).

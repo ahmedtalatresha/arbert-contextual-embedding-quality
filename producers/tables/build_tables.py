@@ -25,6 +25,9 @@ ORDER = ['LSTM', 'BiLSTM', 'GRU', 'BiGRU', 'CNN', 'MLP', 'Transformer',
          'RandomForest', 'KNN', 'ElasticNet', 'DecisionTree']
 CLASSICAL9 = ['SVM', 'LightGBM', 'HistGradientBoosting', 'XGBoost', 'ExtraTrees',
               'RandomForest', 'KNN', 'ElasticNet', 'DecisionTree']
+# Ties: the manuscript prints the frozen table's BiLSTM before its GRU at 0.9618, so that one table
+# resolves equal accuracies by ORDER. The other two tables keep the row order they already print.
+TIE_ORDER = {'frozen': {name: i for i, name in enumerate(ORDER)}}
 
 
 def read_csv(path):
@@ -66,7 +69,9 @@ def load_variants():
 def table_by_arm(rows, arm):
     by = {pretty(r['classifier']): r for r in rows if r['representation'] == arm}
     out = [['Model', 'Accuracy', 'macro-F1']]
-    ordered = sorted(by.values(), key=lambda r: -r['accuracy'])   # the paper ranks by accuracy
+    tie = TIE_ORDER.get(arm, {})
+    ordered = sorted(by.values(),
+                     key=lambda r: (-r['accuracy'], tie.get(pretty(r['classifier']), len(ORDER))))
     for r in ordered:
         out.append([pretty(r['classifier']), '%.4f' % r['accuracy'], '%.4f' % r['macro_f1']])
     return out
