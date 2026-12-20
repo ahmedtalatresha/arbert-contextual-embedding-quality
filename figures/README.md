@@ -20,9 +20,16 @@ screenshot-style illustration of the preprocessing, not a plotted chart.
 | `figure13.png`, `figure13.pdf` | Figure 13 | Accuracy distribution across classifiers |
 | `figure14.png`, `figure14.pdf` | Figure 14 | Metric profile of the best configuration |
 
-Figures 15 to 18 - bootstrap intervals, the forest plot, the confusion matrices and the per-class
-precision and recall - come from the statistics notebook and are not in the package yet; they will
-land in [`../figures-17-18-confusion-matrices-and-statistical-comparison/`](../figures-17-18-confusion-matrices-and-statistical-comparison/).
+Figures 15 to 19 are not in this folder. Figures 15 to 18 - the bootstrap intervals, the forest plot,
+the confusion matrices and the ROC comparison - are drawn by
+[`../producers/figures/`](../producers/figures/) from the numbers the statistics notebook in
+[`../figures-17-18-confusion-matrices-and-statistical-comparison/`](../figures-17-18-confusion-matrices-and-statistical-comparison/)
+computes. Figure 19, the two-dimensional projection, is drawn by
+[`../analysis/analysis-probe-separability-alpha.ipynb`](../analysis/analysis-probe-separability-alpha.ipynb),
+which also computes the silhouette, Davies-Bouldin and linear-probe values quoted with it.
 
-Figures 2, 3 and 4 are drawn from `eda_stats.json` in the corpus folder. Figures 8 to 14 are drawn from
-[`../results/all_results_full_corpus.csv`](../results/all_results_full_corpus.csv).
+Figures 1, 6 and 7 are schematics drawn by their own scripts in
+[`../producers/figures/`](../producers/figures/). Figures 2, 3 and 4 are drawn from `eda_stats.json` in
+the corpus folder. Figures 8 to 14 are drawn from
+[`../results/all_results_full_corpus.csv`](../results/all_results_full_corpus.csv) by the scripts in
+[`../producers/figures/`](../producers/figures/).

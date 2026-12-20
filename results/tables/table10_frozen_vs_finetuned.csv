@@ -1,5 +1,4 @@
 Model,Frozen ARBERT,Fine-tuned ARBERT,Gain (pp)
-ElasticNet,0.6927,0.9412,+24.86
 DecisionTree,0.8474,0.9594,+11.19
 SVM,0.9502,0.9651,+1.50
 ExtraTrees,0.9454,0.9677,+2.23

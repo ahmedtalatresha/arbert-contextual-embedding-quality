@@ -6,9 +6,10 @@ The result files every table and figure in the paper is drawn from.
 | --- | --- |
 | `all_results_full_corpus.csv` | The forty-eight rows: representation, classifier, family, accuracy, standard deviation, macro-F1, standard deviation, number of seeds. Sixteen configurations per representation. Every table and figure is drawn from this file. |
 | `metrics_classical_full.csv` | Accuracy, macro-F1, weighted-F1, macro precision and macro recall for the classical configurations, recomputed from stored predicted test labels. |
-| `classical_precision_recall.csv` | The per-class derivation for the forty-four classical configurations, with every accuracy reproduced from the stored predictions to better than 1e-9. |
-| `tables/table05_tfidf_classical.csv` ... `tables/table10_frozen_vs_finetuned.csv` | Tables 5 to 10 as CSV, one file each. |
-| `tables/manuscript_tables.xlsx` | The same six tables as one workbook, one sheet each. |
+| `classical_precision_recall.csv` | Macro precision and recall for the forty-four classical configurations, with every accuracy reproduced from the stored predictions to better than 1e-9. Per-class scores are in `tables/table11_per_class.csv`. |
+| `tables/table05_tfidf_classical.csv` ... `tables/table10_frozen_vs_finetuned.csv` | Tables 5 to 10 as CSV, one file each, matching the manuscript cell for cell. |
+| `tables/table11_per_class.csv` | Table 11: per-class precision, recall, F1 and support for the winning configuration of each representation, with the macro AUC. Derived from the stored per-document predictions by [`../producers/tables/build_tables.py`](../producers/tables/build_tables.py). |
+| `tables/manuscript_tables.xlsx` | Tables 5 to 10 as one workbook, one sheet each. It predates the corrections above and has not been rebuilt from the CSVs. |
 
 The per-seed training reports sit with the arm they belong to:
 [`../3-finetuned-full-corpus/results/per_seed/`](../3-finetuned-full-corpus/results/per_seed/).
