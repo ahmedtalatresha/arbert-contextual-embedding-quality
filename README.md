@@ -9,8 +9,12 @@ Each directory produces one part of the paper, and the notebook in it is the one
 
 ## Index
 
+Start with [`pipeline/pipeline-arbert-end-to-end.ipynb`](pipeline/pipeline-arbert-end-to-end.ipynb):
+one notebook, every stage in run order, the entry point if you want to read one file.
+
 | Directory | What it produces |
 | --- | --- |
+| [`pipeline/`](pipeline/) | The end-to-end notebook: every stage in run order. |
 | [`corpus-deduplicated-105526/`](corpus-deduplicated-105526/) | The corpus build and the partition every result rests on: `split.json`, the split indices, the duplicate lists, the three audits, the EDA statistics and the truncation counts. Figures 2 to 4 come from here. |
 | [`1-tfidf/`](1-tfidf/) | The fitted TF-IDF vectorizer and the notebooks behind the TF-IDF rows: nine classical, seven neural. The same classical notebook also produces the frozen classical rows. |
 | [`2-frozen-arbert/`](2-frozen-arbert/) | The frozen encoder's neural grid and the three-pooling comparison. |
@@ -22,7 +26,6 @@ Each directory produces one part of the paper, and the notebook in it is the one
 | [`ablation/`](ablation/) | The preprocessing ablation. |
 | [`analysis/`](analysis/) | The separability and alpha-sensitivity probe. |
 | [`datasets/`](datasets/) | The build of the published embeddings dataset. |
-| [`pipeline/`](pipeline/) | The end-to-end notebook: every stage in run order. |
 | [`external-check-sanad/`](external-check-sanad/) | The external check of the central comparison on a second Arabic corpus. |
 | [`word2vec-arm/`](word2vec-arm/) | The Word2Vec ablation arm on the paper split. |
 | [`datasets.md`](datasets.md) | Every dataset, model file and large artifact, with its size and its link. |
