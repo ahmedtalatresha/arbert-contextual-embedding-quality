@@ -1,0 +1,25 @@
+{
+ "n_test": 15829,
+ "subword_only": {
+  "over_256": 6726,
+  "share_over_256": 42.49,
+  "over_512": 1685,
+  "share_over_512": 10.65,
+  "median": 226,
+  "p90": 524,
+  "longest": 3780,
+  "seconds": 9.3
+ },
+ "with_specials": {
+  "over_256": 6817,
+  "share_over_256": 43.07,
+  "over_512": 1697,
+  "share_over_512": 10.72,
+  "median": 228,
+  "p90": 526,
+  "longest": 3782,
+  "seconds": 8.9
+ },
+ "_note": "Output of truncation_token_counts.py logic re-run on the test split of corpus_deduplicated_with_splits.csv with the ARBERT WordPiece tokenizer. subword_only counts text tokens without the two special tokens; with_specials includes them.",
+ "_kernel": "ahmedresha/arbert-truncation-subword-recount version 2"
+}
