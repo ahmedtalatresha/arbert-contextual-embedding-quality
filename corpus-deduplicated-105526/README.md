@@ -50,7 +50,7 @@ joined by U+0001, followed by `|<n_test>`. Every run asserted it.
 | `audit/` | The three corpus audits: exact duplicates, near duplicates, label distribution. |
 | `eda/` | The notebook behind the descriptive statistics and figures 2 to 4. |
 | `build/` | The notebook that builds the deduplicated corpus and the split. |
-| `truncation/` | The truncation-share notebook and the token-counting script. |
+| `truncation/` | The token-counting script and its committed output, `truncation_token_counts.json`. |
 | `eda_stats.json` | Those statistics: corpus totals, per-class counts and length statistics. |
 
 ## Rebuilding it

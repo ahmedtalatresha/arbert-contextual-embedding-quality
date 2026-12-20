@@ -16,7 +16,7 @@ encoder and says why the embeddings are regenerated rather than shipped.
 The frozen classical rows come from the classical bank notebook in
 [`../1-tfidf/classical/`](../1-tfidf/classical/), which builds both representations in one pass.
 
-`classifier_bank.json` holds the bank and its preprocessing.
+The classifier bank and its preprocessing are in [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
 
 ## Results
 

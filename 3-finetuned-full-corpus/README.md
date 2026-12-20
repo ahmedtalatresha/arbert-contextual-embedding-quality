@@ -20,7 +20,7 @@ The prediction dump used for the paired tests against the frozen representation 
 `../2-frozen-arbert/deep/evaluation-dl-frozen-neural-predictions.ipynb`, and the pooling comparison by
 `../2-frozen-arbert/pooling/evaluation-pooling-comparison.ipynb`.
 
-`finetuning.json` and `classifier_bank.json` hold the settings as coded.
+`finetuning.json` holds the fine-tuning settings as coded, and the classifier bank and its preprocessing are in [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
 
 ## Results
 

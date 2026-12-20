@@ -18,7 +18,7 @@ the pilot checkpoint is the one that can be published as a single downloadable f
 | `training/train-fine-tuned-arbert-20-percent-run.ipynb` | The revision's CPU-only continuation of the pilot run, starting from the pilot checkpoint. |
 | `evaluation/arbert-finetuned-last-v3.ipynb` | The original Kaggle evaluation: the classifier bank on TF-IDF, frozen and pilot fine-tuned representations. |
 
-`finetuning.json` and `classifier_bank.json` hold the settings as coded.
+The settings as coded are in [`../3-finetuned-full-corpus/finetuning.json`](../3-finetuned-full-corpus/finetuning.json) and [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
 
 ## Results
 
