@@ -1,0 +1,7 @@
+# Per-document predictions
+
+One file per configuration, for the 28 configurations behind Table 18 and the bootstrap intervals of Figures 14 and 15: `tfidf_<classifier>.npy`, `frozen_<classifier>.npy`, `finetuned_svm_seed<seed>.npy` and `finetuned_enet_seed<seed>.npy`.
+
+Each array holds one int8 class label per document in the 15,829-document test partition.
+
+Row order matches `../producers/tables/y_test.csv`, also published as `y_test.npy` beside it.
