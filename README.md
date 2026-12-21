@@ -68,3 +68,7 @@ The corpus, large checkpoints and embeddings are not stored here. [`datasets.md`
 ## Citation
 
 If you use this code, please cite the paper.
+
+## Licence
+
+The code in this repository is released under the MIT licence; see [`LICENSE`](LICENSE). The figures in [`figures/`](figures/) and the derived tables in [`results/`](results/) are released under CC BY 4.0. The corpus is covered by neither: it is distributed under its own licence at the Mendeley record linked from [`datasets.md`](datasets.md).
