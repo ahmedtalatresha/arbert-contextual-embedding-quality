@@ -20,5 +20,5 @@ These are the images embedded in the manuscript, in paper order: `Figure01.png` 
 | Figure14 | 8533 x 7032 | 1168153 |
 | Figure15 | 8533 x 6829 | 1528261 |
 | Figure16 | 8533 x 6798 | 1212144 |
-| Figure17 | 13098 x 4195 | 795148 |
+| Figure17 | 7676 x 2537 | 744001 |
 | Figure18 | 10945 x 5181 | 4870604 |
