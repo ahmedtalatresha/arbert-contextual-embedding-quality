@@ -15,6 +15,7 @@ This folder contains the machine-readable results and table files mapped to the 
 | 16 | [`tables/table16_accuracy_macro_f1.csv`](tables/table16_accuracy_macro_f1.csv) | All 48 configurations, sorted descending by accuracy minus macro-F1. Generated from the 48 saved rows in `all_results_full_corpus.csv`, with the committed TF-IDF and frozen logistic ElasticNet metrics replacing the older regression rows where those are the selected bank variants. |
 | 17 | [`tables/table17_per_class.csv`](tables/table17_per_class.csv) | Per-class metrics for the winning configurations; generated from the saved `fit_*.npz` prediction files by the build script. |
 | 18 | [`tables/table18_mcnemar_svm_fixed.csv`](tables/table18_mcnemar_svm_fixed.csv) | Fixed-SVM McNemar comparisons with continuity-corrected chi-square, exact p-values and Holm correction. The fine-tuned comparison uses seed 42; it is distinct from the three-seed means in Table 15. |
+| 19 | [`tables/ablation_matrix.csv`](tables/ablation_matrix.csv) | The ablation matrix behind Table 19: one row per representation, variant and classifier with accuracy and macro-F1, plus the eight `MEAN_OF_SIX` rows. |
 
 ## Source files
 

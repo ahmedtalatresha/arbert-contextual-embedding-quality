@@ -5,3 +5,5 @@ One file per configuration, for the 28 configurations behind Table 18 and the bo
 Each array holds one int8 class label per document in the 15,829-document test partition.
 
 Row order matches `../producers/tables/y_test.csv`, also published as `y_test.npy` beside it.
+
+`SHA256SUMS` holds the sha256 of every array here; run `sha256sum -c SHA256SUMS` inside this directory to verify them.
