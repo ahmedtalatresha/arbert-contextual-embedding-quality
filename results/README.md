@@ -1,6 +1,6 @@
 # Results
 
-This folder contains the machine-readable results and table files mapped to the rendered v61 manuscript. The raw proportion values in Tables 8–10, 13–15 and 17 are stored as decimals; Tables 12, 16 and 18 use the percentage formatting shown in the manuscript.
+This folder contains the machine-readable results and table files mapped to the rendered v70 manuscript. The raw proportion values in Tables 8–10, 13–15 and 17 are stored as decimals; Tables 12, 16 and 18 use the percentage formatting shown in the manuscript.
 
 | Paper table | Repository artifact | Source / status |
 | --- | --- | --- |

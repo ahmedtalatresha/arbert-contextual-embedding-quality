@@ -1,6 +1,6 @@
 # Manuscript figures 1–18
 
-File names and captions follow the rendered v61 manuscript. The images embedded in the manuscript are in `manuscript/`, named `Figure01.png` to `Figure18.png` in paper order; they supersede the renders that previously sat directly in this directory. The earlier PNGs and their vector PDFs were removed as a set: the PDFs were not consistent with the manuscript, with Figure 8 still portrait where the manuscript is landscape and Figure 1 still holding the older drawing.
+File names and captions follow the rendered v70 manuscript. The images embedded in the manuscript are in `manuscript/`, named `Figure01.png` to `Figure18.png` in paper order; they supersede the renders that previously sat directly in this directory. The earlier PNGs and their vector PDFs were removed as a set: the PDFs were not consistent with the manuscript, with Figure 8 still portrait where the manuscript is landscape and Figure 1 still holding the older drawing.
 
 | Paper figure | File | Caption / content | Source |
 | --- | --- | --- | --- |
