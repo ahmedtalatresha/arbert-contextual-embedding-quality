@@ -19,6 +19,7 @@ Material released with the manuscript *A Controlled Comparison of Frozen and Fin
 | [`figures/`](figures/) | The manuscript figures, in paper order under `figures/manuscript/`. The caption-to-file map is in [`figures/README.md`](figures/README.md). |
 | [`statistical-analysis/`](statistical-analysis/) | The re-fit notebook for the best-configuration confusion matrices, ROC curves, bootstrap intervals and paired tests. |
 | [`results/`](results/) | Result files and the available table outputs. See [`results/README.md`](results/README.md) for the exact table mappings. |
+| [`predictions/`](predictions/) | Per-document predictions for the 28 configurations behind Table 18 and the bootstrap intervals of Figures 14 and 15, one int8 array per configuration, aligned to `producers/tables/y_test.npy`. |
 | [`producers/`](producers/) | Figure and table producer scripts, their inputs and the map to current manuscript numbering. |
 | [`ablation/`](ablation/) | The preprocessing ablation. |
 | [`analysis/`](analysis/) | The separability and alpha-sensitivity analysis behind Figure 18. |
