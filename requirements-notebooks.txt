@@ -1,0 +1,15 @@
+# Notebooks: the representation arms, the corpus build, the analysis and the statistical notebook.
+# Install requirements.txt first; everything here is on top of it.
+torch
+transformers
+safetensors
+lightgbm
+xgboost
+matplotlib
+seaborn
+nltk
+pyarabic
+statsmodels
+gensim
+tqdm
+Pillow

@@ -2,7 +2,7 @@
 
 This file maps the producer scripts and committed result files to the v70 figure and table numbers. `build_tables.py` generates Tables 8–10 and 13–17. Table 11 is the AraBERT v2 CSV in `arabert-v2-arm/`; Table 12 is explicitly partial; Table 18 is the committed McNemar CSV.
 
-Run the table producer with `python3 producers/tables/build_tables.py OUT_DIR`. It reads the source results and saved predictions in the repository. It requires NumPy and scikit-learn. The TF-IDF and frozen ElasticNet cells use the committed logistic-variant metrics; the fine-tuned bank uses its three-seed regression result. Table 16 is calculated from all 48 selected rows and sorted by the displayed accuracy-minus-macro-F1 gap.
+Run the table producer with `python3 producers/tables/build_tables.py OUT_DIR`. It reads the source results and saved predictions in the repository. It requires NumPy and scikit-learn. The two McNemar scripts, `tables/mcnemar_table18.py` and `tables/mcnemar_table19.py`, also need SciPy. `requirements.txt` at the repository root lists the script dependencies and `requirements-notebooks.txt` the notebook ones. The TF-IDF and frozen ElasticNet cells use the committed logistic-variant metrics; the fine-tuned bank uses its three-seed regression result. Table 16 is calculated from all 48 selected rows and sorted by the displayed accuracy-minus-macro-F1 gap.
 
 ## Figures
 

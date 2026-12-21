@@ -1,0 +1,5 @@
+# Scripts and producers: producers/tables/*.py and corpus-deduplicated-105526/*.py
+numpy
+scipy
+scikit-learn
+pandas
