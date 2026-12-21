@@ -4,7 +4,7 @@ These are the images embedded in the manuscript, in paper order: `Figure01.png` 
 
 | Figure | Pixels | Bytes |
 | --- | --- | --- |
-| Figure01 | 7000 x 5662 | 885698 |
+| Figure01 | 7000 x 5662 | 933068 |
 | Figure02 | 8533 x 3782 | 399880 |
 | Figure03 | 7461 x 3628 | 293533 |
 | Figure04 | 7000 x 3880 | 609353 |
