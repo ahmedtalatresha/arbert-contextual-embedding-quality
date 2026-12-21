@@ -1,6 +1,6 @@
 # Manuscript figures
 
-These are the images embedded in the manuscript, in paper order: `Figure01.png` to `Figure18.png`, rendered at 1000 dpi. They supersede the files previously held directly under `figures/`. All eighteen are PNG; the set carries no vector versions.
+These are the images embedded in the manuscript, in paper order: `Figure01.png` to `Figure18.png`, at the pixel dimensions listed below, all of which exceed 300 dpi at the width they are placed in the paper. They supersede the files previously held directly under `figures/`. All eighteen are PNG; the set carries no vector versions.
 
 | Figure | Pixels | Bytes |
 | --- | --- | --- |
