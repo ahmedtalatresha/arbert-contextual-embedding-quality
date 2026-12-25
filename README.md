@@ -1,6 +1,6 @@
-# A Controlled Comparison of Frozen and Fine-Tuned ARBERT Representations and TF-IDF for Modern Standard Arabic Text Classification
+# A Controlled Comparison of TF-IDF, Frozen ARBERT and Fine-Tuned ARBERT Representations for Modern Standard Arabic Text Classification
 
-Material released with the manuscript *A Controlled Comparison of Frozen and Fine-Tuned ARBERT Representations and TF-IDF for Modern Standard Arabic Text Classification*. The study compares TF-IDF, frozen ARBERT, fine-tuned ARBERT and a frozen AraBERT v2 arm for five-class Modern Standard Arabic news classification.
+Material released with the manuscript *A Controlled Comparison of TF-IDF, Frozen ARBERT and Fine-Tuned ARBERT Representations for Modern Standard Arabic Text Classification*. The study compares TF-IDF, frozen ARBERT, fine-tuned ARBERT and a frozen AraBERT v2 arm for five-class Modern Standard Arabic news classification.
 
 ## Start here
 
