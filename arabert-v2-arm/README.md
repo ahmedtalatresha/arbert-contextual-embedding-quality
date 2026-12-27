@@ -29,3 +29,8 @@ standard deviation of 3.06.
 
 `results.json` holds the same run as the notebook writes it: accuracy, macro-F1, wall clock and the
 estimator settings for every configuration.
+
+The run's log is committed as [`run_log.txt`](run_log.txt); it records `TOTAL minutes 159.7`.
+
+The run's per-document predictions are committed in [`../predictions/`](../predictions/), one
+`arabertv2_<classifier>.npy` per classifier, verified against `y_test.npy`.

@@ -4,6 +4,8 @@ Paper: Table 19 and Figures 14 and 15.
 
 One file per configuration: the 28 per-document arrays behind Figures 14 and 15, and the three SVM arrays among them also feed Table 19. `tfidf_<classifier>.npy`, `frozen_<classifier>.npy`, `finetuned_svm_seed<seed>.npy` and `finetuned_enet_seed<seed>.npy`.
 
+`arabertv2_<classifier>.npy` holds the eighteen predictions of the frozen AraBERT v2 arm, one per classifier, for the same 15,829-document test partition in the same row order.
+
 Each array holds one int8 class label per document in the 15,829-document test partition.
 
 Row order matches `../producers/tables/y_test.csv`, also published as `y_test.npy` beside it.
