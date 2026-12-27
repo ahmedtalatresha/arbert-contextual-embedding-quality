@@ -14,4 +14,4 @@ here.
 
 ## Status
 
-The result files are being handed over; they will be committed next to the notebook.
+The rerun's per-document predictions, its metrics and its McNemar tests are committed next to the notebook.
