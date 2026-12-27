@@ -44,3 +44,9 @@ version reported as its fine-tuned ElasticNet row. The revised manuscript report
 of the same family instead. The regression's per-document predictions stay where they are, in
 `producers/tables/predictions_enet.json` and `producers/tables/bootstrap_available_configs.csv`, because
 they are the source of the reference rows those files carry.
+
+## `manuscript_tables_v73.xlsx`
+
+The workbook the submitted version carried: eleven sheets, old table numbers, the Euclidean KNN and the
+fine-tuned elastic-net regression. The current workbook is `results/tables/manuscript_tables.xlsx`,
+built by `producers/tables/build_workbook.py` from the committed CSVs.
