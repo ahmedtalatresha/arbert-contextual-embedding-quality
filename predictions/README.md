@@ -2,7 +2,7 @@
 
 Paper: Table 19 and Figures 14 and 15.
 
-One file per configuration, for the 28 configurations behind Table 19 and the bootstrap intervals of Figures 14 and 15: `tfidf_<classifier>.npy`, `frozen_<classifier>.npy`, `finetuned_svm_seed<seed>.npy` and `finetuned_enet_seed<seed>.npy`.
+One file per configuration, for the 28 per-document arrays behind Figures 14 and 15 and Table 19: `tfidf_<classifier>.npy`, `frozen_<classifier>.npy`, `finetuned_svm_seed<seed>.npy` and `finetuned_enet_seed<seed>.npy`.
 
 Each array holds one int8 class label per document in the 15,829-document test partition.
 

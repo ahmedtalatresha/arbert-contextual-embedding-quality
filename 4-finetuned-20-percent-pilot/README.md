@@ -22,10 +22,6 @@ the pilot checkpoint is the one that can be published as a single downloadable f
 
 The settings as coded are in [`../3-finetuned-full-corpus/finetuning.json`](../3-finetuned-full-corpus/finetuning.json) and [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
 
-## Results
-
-`results/` carries the pilot's per-run result files; see its README.
-
 ## Status in the paper
 
 None of the paper's reported numbers comes from the pilot. The full-corpus runs in

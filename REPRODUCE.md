@@ -19,14 +19,14 @@ are the runs whose outputs the repository holds.
 | 9 TF-IDF bank | `results/tables/table09_tfidf_sixteen.csv` | `producers/tables/build_tables.py` | [evaluation classical ML and DL frozen and TF-IDF](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-and-dl-frozen-and-tf-idf) (v1); [evaluation DL TF-IDF full corpus](https://www.kaggle.com/code/ahmedresha/evaluation-dl-tf-idf-full-corpus) (v2); `evaluation-dl-tfidf-neural-predictions` (v1, Private) is an earlier copy and not the source of these rows |
 | 10 Frozen ARBERT bank | `results/tables/table10_frozen_sixteen.csv` | `producers/tables/build_tables.py` | [evaluation DL frozen neural predictions](https://www.kaggle.com/code/ahmedresha/evaluation-dl-frozen-neural-predictions) (v2); [evaluation classical ML and DL frozen and TF-IDF](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-and-dl-frozen-and-tf-idf) (v1) |
 | 11 Fine-tuned ARBERT bank | `results/tables/table11_finetuned_sixteen.csv` | `producers/tables/build_tables.py` | [evaluation DL fine-tuned ARBERT three seeds](https://www.kaggle.com/code/ahmedresha/evaluation-dl-fine-tuned-arbert-three-seeds) (v3); [evaluation classical ML SVM CPU check](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-svm-cpu-check) (v3); [evaluation elasticnet logistic finetuned seed42](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed42) (v1), [seed7](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed7) (v1), [seed2024](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed2024) (v1) |
-| 12 Frozen AraBERT v2 bank | `arabert-v2-arm/table12_frozen_arabertv02_sixteen.csv` | the notebook writes the CSV directly | [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen) (v1) |
+| 12 Frozen AraBERT v2 bank | `arabert-v2-arm/table12_frozen_arabertv02_sixteen.csv` | the notebook writes the 18-row `arabertv2_run_output.csv`; Table 12 is its sixteen rows with the cosine KNN and the logistic elastic net | [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen) (v1) |
 | 13 Euclidean-KNN reference | `results/tables/table13_knn_euclidean_reference.csv` | hand-assembled from `results/metrics_classical_full.csv` and the submitted version's fine-tuned row | [evaluation classical ML and DL frozen and TF-IDF](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-and-dl-frozen-and-tf-idf) (v1) |
 | 14 Representation summary | `results/tables/table14_representation_summary.csv` | `producers/tables/build_tables.py` | the banks above plus [ARBERT Word2Vec arm full corpus](https://www.kaggle.com/code/ahmedresha/arbert-word2vec-arm-full-corpus) (v2); `evaluation-classical-ml-word2vec` (v3, Private) is an earlier copy and not the source of the Word2Vec numbers |
 | 15 The eight common classifiers | `results/tables/table15_accuracy_across_representations.csv` | `producers/tables/build_tables.py` | the three banks above |
 | 16 Frozen against fine-tuned | `results/tables/table16_frozen_vs_finetuned.csv` | `producers/tables/build_tables.py` | the three banks above |
 | 17 Accuracy minus macro-F1 | `results/tables/table17_accuracy_macro_f1.csv` | `producers/tables/build_tables.py` | the three banks above |
 | 18 Per-class measures | `results/tables/table18_per_class.csv` | `producers/tables/build_tables.py` from `producers/tables/fit_*.npz` | [figures confusion matrices and ROC](https://www.kaggle.com/code/ahmedresha/figures-confusion-matrices-and-roc) (v6) |
-| 19 McNemar, fixed SVM | `results/tables/table19_mcnemar_svm_fixed.csv` | `producers/tables/mcnemar_table20.py` from `predictions/` and `producers/tables/y_test.npy` | no notebook needed; the inputs are committed |
+| 19 McNemar, fixed SVM | `results/tables/table19_mcnemar_svm_fixed.csv` | `producers/tables/mcnemar_table19.py` from `predictions/` and `producers/tables/y_test.npy` | no notebook needed; the inputs are committed |
 | 20 Preprocessing ablation | `results/tables/table20_ablation_matrix.csv` | `producers/tables/mcnemar_table20.py` for the paired tests | [ablation preprocessing variants](https://www.kaggle.com/code/ahmedresha/ablation-preprocessing-variants) (v2); refits in `ablation/frozen-svm-refit-raw-norm-nostop.ipynb` and `ablation/frozen-svm-refit-stem.ipynb` |
 
 The bootstrap intervals behind Figures 14 and 15 come from
@@ -66,7 +66,7 @@ test document as the resampling unit.
 
 Versions of the notebooks the tables and figures come from, as the Kaggle inventory records them.
 A stage can carry more than one notebook. The inventory's paper group holds fifty notebooks; the
-thirty-six listed here are the ones that produce a table, a figure or an analysis the paper reports.
+thirty-five listed here are the ones that produce a table, a figure or an analysis the paper reports.
 The rest are working notebooks: probes, drafts and superseded copies.
 
 | Paper stage | Kaggle notebook | Kaggle version | Visibility | Last run |
@@ -91,7 +91,6 @@ The rest are working notebooks: probes, drafts and superseded copies.
 | Pooling comparison | [arbert pooling full corpus cpu](https://www.kaggle.com/code/ahmedresha/arbert-pooling-full-corpus-cpu) | 3 | Public | 2026-12-20 |
 | Fine-tuning, three seeds | [train fine-tuned ARBERT full corpus three seeds](https://www.kaggle.com/code/ahmedresha/train-fine-tuned-arbert-full-corpus-three-seeds) | 1 | Private | 2026-12-19 |
 | Fine-tuned classical bank | [evaluation classical ML SVM CPU check](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-svm-cpu-check) | 3 | Public | 2026-12-19 |
-| Fine-tuned classical bank | [evaluation classical ML ElasticNet finetuned CPU](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-elasticnet-finetuned-cpu) | 3 | Public | 2026-12-19 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed42](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed42) | 1 | Private | 2026-12-27 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed7](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed7) | 1 | Private | 2026-12-27 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed2024](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed2024) | 1 | Private | 2026-12-27 |
@@ -112,7 +111,8 @@ The rest are working notebooks: probes, drafts and superseded copies.
 
 ```
 python3 producers/tables/build_tables.py /tmp/tables     # Tables 9-11 and 14-18
-python3 producers/tables/mcnemar_table20.py              # Table 19
+python3 producers/tables/mcnemar_table19.py              # Table 19
+python3 producers/tables/mcnemar_table20.py              # Table 20
 python3 producers/tables/compute_totals.py               # Table 8
 python3 producers/figures/fig08_10_11_12_manuscript.py producers/figures/data_revised.json /tmp/figs 7.4
 python3 producers/figures/fig14_15_manuscript.py producers/tables/bootstrap_available_configs.csv /tmp/figs revised

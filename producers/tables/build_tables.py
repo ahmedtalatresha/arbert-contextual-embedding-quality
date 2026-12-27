@@ -84,10 +84,7 @@ def table14(rows):
         sub = [r for r in rows if r['representation'] == arm]
         groups.append((ARMNAME[arm] + (' (16)' if arm == 'tfidf' else ' (16)'), sub))
     v2_path = os.path.join(HERE, '..', '..', 'arabert-v2-arm', 'table12_frozen_arabertv02_sixteen.csv')
-    # The arm's CSV holds the sixteen classifiers plus two variants the paper does not print in the
-    # bank: the Euclidean KNN and the elastic-net regression with rounded predictions.
-    v2 = [r for r in read_csv(v2_path)
-          if r['model'] not in ('KNN_euclidean_standardised', 'ElasticNet_regression_rounded')]
+    v2 = read_csv(v2_path)
     if len(v2) != 16:
         raise ValueError('Table 14 expects 16 AraBERT v2 configurations, got %d' % len(v2))
     v2rows = [dict(representation='frozen_arabertv02', classifier=r['model'],
