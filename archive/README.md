@@ -36,3 +36,11 @@ manuscript reports the masked mean as the setting the arms use and does not prin
 The TF-IDF neural export whose run failed twice, first on an indentation error and then on a CUDA
 device with the GPU switched off. The TF-IDF neural rows come from the full-corpus neural notebook on
 Kaggle; this export is kept because its failure is part of the run history.
+
+## `elasticnet_regression/`
+
+The notebook that fitted the elastic-net *regression* on the fine-tuned embeddings, which the submitted
+version reported as its fine-tuned ElasticNet row. The revised manuscript reports the logistic member
+of the same family instead. The regression's per-document predictions stay where they are, in
+`producers/tables/predictions_enet.json` and `producers/tables/bootstrap_available_configs.csv`, because
+they are the source of the reference rows those files carry.

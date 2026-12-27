@@ -15,7 +15,6 @@ The checkpoints are 1.8 GB and are not stored here: [`../datasets.md`](../datase
 | `training/train-fine-tuned-arbert-full-corpus-three-seeds.ipynb` | The three fine-tuning runs and the fine-tuned embeddings per seed. The main result. |
 | `classical/evaluation-classical-ml-and-dl-frozen-and-tf-idf.ipynb` | The classical bank on the three fine-tuned seed sources. |
 | `classical/evaluation-classical-ml-svm-cpu-check.ipynb` | The linear SVM on the three seed sources, CPU session. |
-| `classical/evaluation-classical-ml-elasticnet-finetuned-cpu.ipynb` | The two elastic-net models on the three seed sources, CPU session. |
 | `deep/evaluation-dl-fine-tuned-arbert-three-seeds.ipynb` | The seven neural architectures on the three seed sources: the mean and standard deviation rows of the fine-tuned arm. |
 
 The prediction dump used for the paired tests against the frozen representation is produced by
