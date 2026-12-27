@@ -7,7 +7,7 @@ The sixteen fine-tuned rows of the master table are the `representation == finet
 | Where | What it holds |
 | --- | --- |
 | [`../../results/all_results_full_corpus.csv`](../../results/all_results_full_corpus.csv) | All 48 configurations; the rows for this representation are `representation == finetuned`. |
-| [`../../results/tables/`](../../results/tables/) | Tables 5 to 10 as CSV, plus the manuscript workbook. |
+| [`../../results/tables/`](../../results/tables/) | Tables 8 to 20 as CSV. |
 | [`../../results/metrics_classical_full.csv`](../../results/metrics_classical_full.csv) | The classical configurations recomputed from stored predicted labels. |
 
 ## Per-seed reports
