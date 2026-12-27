@@ -21,7 +21,7 @@ Material released with the manuscript *A Controlled Comparison of TF-IDF, Frozen
 | [`figures/`](figures/) | The manuscript figures, in paper order under `figures/manuscript/`. The caption-to-file map is in [`figures/README.md`](figures/README.md). |
 | [`statistical-analysis/`](statistical-analysis/) | The re-fit notebook for the best-configuration confusion matrices, ROC curves, bootstrap intervals and paired tests. |
 | [`results/`](results/) | Result files and the table outputs, mapped to Tables 8 to 20 in [`results/README.md`](results/README.md). |
-| [`predictions/`](predictions/) | Per-document predictions: the 28 per-document arrays behind Figures 14 and 15 and Table 19, one int8 array per configuration, aligned to `producers/tables/y_test.npy`. |
+| [`predictions/`](predictions/) | Per-document predictions: the 28 per-document arrays behind Figures 14 and 15, one int8 array per configuration, aligned to `producers/tables/y_test.npy`; the three SVM arrays among them also feed Table 19. |
 | [`producers/`](producers/) | Figure and table producer scripts, their inputs and the map to the manuscript's numbering. |
 | [`ablation/`](ablation/) | The preprocessing ablation behind Table 20. |
 | [`analysis/`](analysis/) | The separability and alpha-sensitivity analysis behind Figure 18. |

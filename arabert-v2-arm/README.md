@@ -10,7 +10,7 @@ The arm uses `aubmindlab/bert-base-arabertv02` as a frozen encoder, without fine
 | --- | --- |
 | [`evaluation-arabert-v2-sixteen-classifiers-frozen.ipynb`](evaluation-arabert-v2-sixteen-classifiers-frozen.ipynb) | source for `arabertv2_run_output.csv`, the eighteen-row run output Table 12 is drawn from |
 
-The notebook in this folder is the code of the arm.
+The notebook in this folder is the code of the arm. The notebook writes this table as `arabertv2_sixteen.csv`; it is committed as `arabertv2_run_output.csv` because it holds eighteen rows.
 
 ## Kaggle
 

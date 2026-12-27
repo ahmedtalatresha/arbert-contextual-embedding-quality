@@ -14,4 +14,4 @@ here.
 
 ## Status
 
-The rerun's per-document predictions, its metrics and its McNemar tests are committed next to the notebook.
+The rerun (Kaggle version 5 of evaluation-sanad-check-predictions-mcnemar) is in progress; its predictions, metrics and McNemar test will be committed here when it finishes.

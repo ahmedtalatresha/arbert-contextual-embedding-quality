@@ -1,6 +1,6 @@
 {
   "corpus_file": "arabic_dataset_classifiction.csv",
-  "corpus_location": "Kaggle dataset ahmedresha/arabic-dataset-classifiction (not stored in this repository: 302 MB)",
+  "corpus_location": "Kaggle dataset ahmedresha/arabic-dataset-classifiction (not stored in this repository: 310.11 MB)",
   "corpus_columns": [
     "text",
     "targe"
