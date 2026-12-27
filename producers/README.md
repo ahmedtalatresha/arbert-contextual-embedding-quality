@@ -41,7 +41,7 @@ the submitted version are in [`../archive/figures_v73/producers/`](../archive/fi
 
 | Paper table | Producer or source | Output |
 | --- | --- | --- |
-| 8 | `tables/compute_totals.py` over [`../results/compute_accounting.csv`](../results/compute_accounting.csv) | Per-stage runtime, hardware and the two totals: 19.12 GPU-hours and 60.99 CPU-hours. |
+| 8 | `tables/compute_totals.py` over [`../results/compute_accounting.csv`](../results/compute_accounting.csv) | Per-stage runtime, hardware and the two totals: 21.27 GPU-hours and 60.99 CPU-hours. |
 | 9–11 | `tables/build_tables.py` | Sixteen-row banks for TF-IDF, frozen ARBERT and fine-tuned ARBERT. |
 | 12 | `../arabert-v2-arm/table12_frozen_arabertv02_sixteen.csv` | Sixteen-row frozen AraBERT v2 table. |
 | 13 | `../results/tables/table13_knn_euclidean_reference.csv` | The Euclidean-KNN reference row of the submitted version. |
