@@ -22,3 +22,15 @@ of the revised manuscript.
 The 48-row result file as the submitted version had it: the Euclidean KNN in the TF-IDF and frozen
 arms, the fine-tuned elastic-net regression, and the submitted version's KNN row for the fine-tuned
 arm. The current file is `results/all_results_full_corpus.csv`.
+
+## `pooling_comparison/`
+
+The three-pooling comparison on a fast subset of the bank, for the frozen and the fine-tuned encoder,
+with its 8 × 2 McNemar table (eight classifiers, two encoders, masked against unmasked). The revised
+manuscript reports the masked mean as the setting the arms use and does not print this table.
+
+## `tfidf_neural_failed/`
+
+The TF-IDF neural export whose run failed twice, first on an indentation error and then on a CUDA
+device with the GPU switched off. The TF-IDF neural rows come from the full-corpus neural notebook on
+Kaggle; this export is kept because its failure is part of the run history.

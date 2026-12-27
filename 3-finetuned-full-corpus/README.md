@@ -17,8 +17,8 @@ The checkpoints are 1.8 GB and are not stored here: [`../datasets.md`](../datase
 | `deep/evaluation-dl-fine-tuned-arbert-three-seeds.ipynb` | The seven neural architectures on the three seed sources: the mean and standard deviation rows of the fine-tuned arm. |
 
 The prediction dump used for the paired tests against the frozen representation is produced by
-`../2-frozen-arbert/deep/evaluation-dl-frozen-neural-predictions.ipynb`, and the pooling comparison by
-`../2-frozen-arbert/pooling/evaluation-pooling-comparison.ipynb`.
+`../2-frozen-arbert/deep/evaluation-dl-frozen-neural-predictions.ipynb`. The earlier three-pooling
+comparison is in [`../archive/pooling_comparison/`](../archive/pooling_comparison/).
 
 `finetuning.json` holds the fine-tuning settings as coded, and the classifier bank and its preprocessing are in [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
 

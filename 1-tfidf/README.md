@@ -17,7 +17,8 @@ applied unchanged to validation and test.
 | Notebook | What it produced |
 | --- | --- |
 | `classical/evaluation-classical-ml-and-dl-tf-idf-first-run.ipynb` | The classical bank on TF-IDF: the nine TF-IDF rows of the comparison table, and in the same pass the frozen-ARBERT classical rows. |
-| `deep/evaluation-dl-tfidf-neural-predictions.ipynb` | The seven neural architectures on the same TF-IDF vectors, 30 epochs each, with the predicted test labels dumped for the paired significance tests. |
+| `classical/evaluation-classical-ml-and-dl-frozen-and-tf-idf.ipynb` | The final full-corpus classical pass; its `predictions.json` carries the TF-IDF and frozen predictions behind Tables 9, 10 and 19. |
+| [`../archive/tfidf_neural_failed/`](../archive/tfidf_neural_failed/) | The TF-IDF neural export whose run failed; the bank's rows come from the full-corpus neural notebook on Kaggle. |
 
 ## Results
 

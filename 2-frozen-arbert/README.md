@@ -11,7 +11,6 @@ encoder and says why the embeddings are regenerated rather than shipped.
 | Notebook | What it produced |
 | --- | --- |
 | `deep/evaluation-dl-frozen-neural-predictions.ipynb` | The seven neural architectures on the frozen embeddings, with the predicted test labels dumped for the paired tests. |
-| `pooling/evaluation-pooling-comparison.ipynb` | The three poolings compared on a fast subset of the bank, for both the frozen and the fine-tuned encoder. |
 
 The frozen classical rows come from the classical bank notebook in
 [`../1-tfidf/classical/`](../1-tfidf/classical/), which builds both representations in one pass.
@@ -24,5 +23,6 @@ The classifier bank and its preprocessing are in [`../1-tfidf/classifier_bank.js
 
 ## What it feeds in the paper
 
-The frozen-ARBERT rows of the representation-by-classifier table, the pooling comparison, and the
-frozen arm of the paired tests against the fine-tuned representation.
+The frozen-ARBERT rows of the representation-by-classifier table and the frozen arm of the paired tests
+against the fine-tuned representation. The masked-mean pooling the arm uses is the setting the method
+reports; the earlier three-pooling comparison is in [`../archive/pooling_comparison/`](../archive/pooling_comparison/).
