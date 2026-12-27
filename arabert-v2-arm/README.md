@@ -11,5 +11,11 @@ results table for this arm, behind paper Table 12.
 
 ## Results
 
-Mean accuracy over the sixteen classifiers is 93.80%. LSTM is the top classifier at 96.59%, MLP next
-at 96.47%; the elastic-net regression with rounded predictions is the bottom at 71.77%.
+Over the sixteen classifiers of the bank, mean accuracy is 95.32% with a standard deviation of 2.52
+(minimum 85.77% for the decision tree, maximum 96.58% for BiGRU) and mean macro-F1 is 94.09% with a
+standard deviation of 3.06. The CSV also carries two variants the paper does not print in the bank, the
+Euclidean KNN and the elastic-net regression with rounded predictions; `producers/tables/build_tables.py`
+drops those two before it builds Table 14.
+
+`results.json` holds the same run as the notebook writes it: accuracy, macro-F1, wall clock and the
+estimator settings for every configuration.

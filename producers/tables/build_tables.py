@@ -4,7 +4,7 @@
 Inputs (all in results/ or results/tables/ of the repository):
   all_results_full_corpus.csv     48 rows: 16 classifiers x 3 ARBERT representations
   word2vec_table.csv              18 rows x 2 Word2Vec representations
-  ../../arabert-v2-arm/table_frozen_arabertv02_sixteen.csv 16 AraBERT v2 rows for Table 13
+  ../../arabert-v2-arm/table12_frozen_arabertv02_sixteen.csv 16 AraBERT v2 rows for Table 14
   fit_{tfidf,frozen,finetuned}.npz  stored per-document predictions for Table 17
 
 Outputs go to the directory given as argv[1] (default: ./out).
@@ -84,11 +84,15 @@ def table14(rows):
         sub = [r for r in rows if r['representation'] == arm]
         groups.append((ARMNAME[arm] + (' (16)' if arm == 'tfidf' else ' (16)'), sub))
     v2_path = os.path.join(HERE, '..', '..', 'arabert-v2-arm', 'table12_frozen_arabertv02_sixteen.csv')
-    v2 = read_csv(v2_path)
+    # The arm's CSV holds the sixteen classifiers plus two variants the paper does not print in the
+    # bank: the Euclidean KNN and the elastic-net regression with rounded predictions.
+    v2 = [r for r in read_csv(v2_path)
+          if r['model'] not in ('KNN_euclidean_standardised', 'ElasticNet_regression_rounded')]
     if len(v2) != 16:
-        raise ValueError('Table 13 expects 16 AraBERT v2 configurations, got %d' % len(v2))
+        raise ValueError('Table 14 expects 16 AraBERT v2 configurations, got %d' % len(v2))
     v2rows = [dict(representation='frozen_arabertv02', classifier=r['model'],
-                   accuracy=float(r['test_accuracy']), macro_f1=float(r['macro_f1'])) for r in v2]
+                   accuracy=float(r.get('test_accuracy') or r['accuracy']),
+                   macro_f1=float(r['macro_f1'])) for r in v2]
     groups.append(('Frozen AraBERT v2 (16)', v2rows))
     famrows_by_label['Frozen AraBERT v2 (16)'] = v2rows
     w2v = read_csv(os.path.join(HERE, 'word2vec_table.csv'))
