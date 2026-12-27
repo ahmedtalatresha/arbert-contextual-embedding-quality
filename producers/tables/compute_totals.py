@@ -55,14 +55,14 @@ def main():
     by_stage = {}
     for r in counted:
         key = (r['stage'], 'GPU' if is_gpu(r['device']) else 'CPU')
-        hours, runs = by_stage.get(key, (0.0, 0))
-        by_stage[key] = (hours + float(r['hours'] or 0), runs + 1)
+        hours, runs, devices = by_stage.get(key, (0.0, 0, set()))
+        by_stage[key] = (hours + float(r['hours'] or 0), runs + 1, devices | {r['device']})
 
-    out = [['Stage', 'Device', 'Runs', 'Hours']]
-    for (stage, dev), (hours, runs) in sorted(by_stage.items(), key=lambda kv: (-kv[1][0], kv[0])):
-        out.append([stage, dev, str(runs), '%.3f' % hours])
-    out.append(['Total GPU', 'GPU', '', '%.2f' % gpu])
-    out.append(['Total CPU', 'CPU', '', '%.2f' % cpu])
+    out = [['Stage', 'Device', 'Hardware', 'Runs', 'Hours']]
+    for (stage, dev), (hours, runs, devices) in sorted(by_stage.items(), key=lambda kv: (-kv[1][0], kv[0])):
+        out.append([stage, dev, '; '.join(sorted(devices)), str(runs), '%.3f' % hours])
+    out.append(['Total GPU', 'GPU', '', '', '%.2f' % gpu])
+    out.append(['Total CPU', 'CPU', '', '', '%.2f' % cpu])
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', newline='') as fh:
