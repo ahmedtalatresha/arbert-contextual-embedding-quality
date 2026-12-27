@@ -89,13 +89,13 @@ The rest are working notebooks: probes, drafts and superseded copies.
 | Frozen neural bank | [evaluation DL frozen neural predictions](https://www.kaggle.com/code/ahmedresha/evaluation-dl-frozen-neural-predictions) | 2 | Public | 2026-12-19 |
 | Pooling comparison | [evaluation pooling comparison](https://www.kaggle.com/code/ahmedresha/evaluation-pooling-comparison) | 5 | Public | 2026-12-18 |
 | Pooling comparison | [arbert pooling full corpus cpu](https://www.kaggle.com/code/ahmedresha/arbert-pooling-full-corpus-cpu) | 3 | Public | 2026-12-20 |
-| Fine-tuning, three seeds | [train fine-tuned ARBERT full corpus three seeds](https://www.kaggle.com/code/ahmedresha/train-fine-tuned-arbert-full-corpus-three-seeds) | 1 | Private | 2026-12-19 |
+| Fine-tuning, three seeds | [train fine-tuned ARBERT full corpus three seeds](https://www.kaggle.com/code/ahmedresha/train-fine-tuned-arbert-full-corpus-three-seeds) | 1 | Public | 2026-12-19 |
 | Fine-tuned classical bank | [evaluation classical ML SVM CPU check](https://www.kaggle.com/code/ahmedresha/evaluation-classical-ml-svm-cpu-check) | 3 | Public | 2026-12-19 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed42](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed42) | 1 | Private | 2026-12-27 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed7](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed7) | 1 | Private | 2026-12-27 |
 | Fine-tuned classical bank | [evaluation elasticnet logistic finetuned seed2024](https://www.kaggle.com/code/ahmedresha/evaluation-elasticnet-logistic-finetuned-seed2024) | 1 | Private | 2026-12-27 |
 | Fine-tuned neural bank | [evaluation DL fine-tuned ARBERT three seeds](https://www.kaggle.com/code/ahmedresha/evaluation-dl-fine-tuned-arbert-three-seeds) | 3 | Public | 2026-12-19 |
-| Frozen AraBERT v2 arm | [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen) | 1 | Private | 2026-12-27 |
+| Frozen AraBERT v2 arm | [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen) | 1 | Public | 2026-12-27 |
 | Bootstrap intervals | [evaluation bootstrap available configs](https://www.kaggle.com/code/ahmedresha/evaluation-bootstrap-available-configs) | 1 | Private | 2026-12-27 |
 | Preprocessing ablation | [ablation preprocessing variants](https://www.kaggle.com/code/ahmedresha/ablation-preprocessing-variants) | 2 | Public | 2026-12-19 |
 | Confusion matrices and ROC | [figures confusion matrices and roc](https://www.kaggle.com/code/ahmedresha/figures-confusion-matrices-and-roc) | 6 | Public | 2026-12-19 |

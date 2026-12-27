@@ -13,10 +13,10 @@ document text is stored here.
 It is published on Kaggle; [`../datasets.md`](../datasets.md) carries the link. Any path in this tree
 that names `arabic_dataset_classifiction.csv` means the Kaggle copy.
 
-The notebooks read the file from the private Kaggle upload of the raw corpus,
-`arabic-dataset-classifiction`. The public copy is the deduplicated corpus,
-`arabic-news-corpus-deduplicated-105526`, and the source record is the Mendeley dataset at
-https://doi.org/10.17632/v524p5dhpj.2.
+The corpus is a copy of the Mendeley record: "DataSet for Arabic Classification", Mendeley Data, V2,
+doi:10.17632/v524p5dhpj.2, CC BY 4.0. `arabic_dataset_classifiction` is the raw copy the notebooks
+read; `arabic-news-corpus-deduplicated-105526` on Kaggle is the deduplicated copy with the split
+assignment.
 
 ## What was done to it
 

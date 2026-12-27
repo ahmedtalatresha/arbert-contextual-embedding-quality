@@ -6,7 +6,7 @@ corpus and the model weights are on Kaggle.
 
 | Artifact | What it is | Size | Where |
 | --- | --- | --- | --- |
-| Corpus | `arabic_dataset_classifiction.csv` as distributed (111,728 rows, `text` and `targe`), plus the deduplicated 105,526-document copy. The source dataset is the Mendeley record at https://doi.org/10.17632/v524p5dhpj.2 and is under its own licence, not this repository's. | 288 MB | https://www.kaggle.com/datasets/ahmedresha/arabic-news-corpus-deduplicated-105526 |
+| Corpus | `arabic_dataset_classifiction.csv` as distributed (111,728 rows, `text` and `targe`), plus the deduplicated 105,526-document copy. A copy of the Mendeley record: "DataSet for Arabic Classification", Mendeley Data, V2, doi:10.17632/v524p5dhpj.2, CC BY 4.0, not this repository's licence. | 288 MB | https://www.kaggle.com/datasets/ahmedresha/arabic-news-corpus-deduplicated-105526 |
 | TF-IDF vectorizer | The fitted `TfidfVectorizer`, 5,000 features, 1-2 grams, fitted on the 73,868 training rows, with its configuration. | 214 KB | In the repository: [`1-tfidf/`](1-tfidf/). Also on Kaggle: https://www.kaggle.com/datasets/ahmedresha/arbert-tfidf-representation |
 | Frozen ARBERT encoder | `UBC-NLP/ARBERT`, used as a fixed encoder. | about 440 MB | Public on Hugging Face: https://huggingface.co/UBC-NLP/ARBERT |
 | Fine-tuned checkpoints, three seeds | ARBERT fine-tuned on the full training split (73,868 rows), seeds 42, 7 and 2024. These are the encoders behind the paper's fine-tuned results. | 1.8 GB | https://www.kaggle.com/datasets/ahmedresha/arbert-finetuned-full-corpus-three-seeds |
