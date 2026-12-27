@@ -47,7 +47,7 @@ All three comparisons stay significant after the Holm correction.
 | `pred_tfidf.npy`, `pred_frozen.npy`, `pred_finetuned.npy` | One int8 class label per test document, 4,550 each. |
 | `y_test.npy` | The test labels, 4,550 int8 values. |
 | `run_log.txt` | The run's own log, including its `TOTAL minutes 146.6` line. |
-| `SHA256SUMS` | The checksum of each file above. |
+| `SHA256SUMS` | The checksum of the nine result files above; the two notebooks are not checksummed here. |
 
 `representation_seconds` for the fine-tuned arm (6517.3 s) is in `external_check.csv`; `results.json`
 omits it.
