@@ -17,7 +17,7 @@ the pilot checkpoint is the one that can be published as a single downloadable f
 | Notebook | What it does |
 | --- | --- |
 | `training/fine-tuning-colab.ipynb` | The original Colab fine-tuning: 10 epochs, learning rate 2e-5, batch 8, weight decay 0.01, best checkpoint by validation loss. |
-| `training/train-fine-tuned-arbert-20-percent-run.ipynb` | The revision's CPU-only continuation of the pilot run, starting from the pilot checkpoint. |
+| `training/train-fine-tuned-arbert-20-percent-run.ipynb` | The revision's CPU-only continuation of the pilot run, starting from the pilot checkpoint. Kaggle page: [fine-tuned ARBERT 20% pilot (not paper results)](https://www.kaggle.com/code/ahmedresha/fine-tuned-arbert-20-pilot-not-paper-results). |
 | `evaluation/arbert-finetuned-last-v3.ipynb` | The original Kaggle evaluation: the classifier bank on TF-IDF, frozen and pilot fine-tuned representations. |
 
 The settings as coded are in [`../3-finetuned-full-corpus/finetuning.json`](../3-finetuned-full-corpus/finetuning.json) and [`../1-tfidf/classifier_bank.json`](../1-tfidf/classifier_bank.json).
