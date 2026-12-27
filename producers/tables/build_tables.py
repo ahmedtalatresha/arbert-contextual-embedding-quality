@@ -26,7 +26,13 @@ ORDER = ['LSTM', 'BiLSTM', 'GRU', 'BiGRU', 'CNN', 'MLP', 'Transformer',
          'RandomForest', 'KNN', 'ElasticNet', 'DecisionTree']
 # Ties: the manuscript prints the frozen table's BiLSTM before its GRU at 0.9618, so that one table
 # resolves equal accuracies by ORDER. The other two tables keep the row order they already print.
-TIE_ORDER = {'frozen': {name: i for i, name in enumerate(ORDER)}}
+# The fine-tuned bank prints KNN before ExtraTrees where the two tie at 0.9677, so its ties follow the
+# order the paper prints that table in rather than the order the rows sit in the source file.
+ORDER_FINETUNED = ['LSTM', 'BiLSTM', 'GRU', 'LightGBM', 'XGBoost', 'RandomForest', 'BiGRU',
+                   'HistGradientBoosting', 'KNN', 'ExtraTrees', 'MLP', 'Transformer', 'CNN',
+                   'ElasticNet', 'SVM', 'DecisionTree']
+TIE_ORDER = {'frozen': {name: i for i, name in enumerate(ORDER)},
+             'finetuned': {name: i for i, name in enumerate(ORDER_FINETUNED)}}
 
 
 def read_csv(path):
@@ -149,7 +155,8 @@ def table15(rows):
     out = [['Model', 'Frozen ARBERT', 'Fine-tuned ARBERT', 'Gain (pp)']]
     idx = {(r['representation'], pretty(r['classifier'])): r for r in rows}
     order = ['DecisionTree', 'ExtraTrees', 'RandomForest', 'SVM', 'KNN', 'HistGradientBoosting',
-             'LightGBM', 'XGBoost', 'CNN', 'Transformer', 'BiGRU', 'BiLSTM', 'GRU', 'MLP', 'LSTM']
+             'LightGBM', 'XGBoost', 'CNN', 'Transformer', 'BiGRU', 'BiLSTM', 'GRU', 'MLP', 'LSTM',
+             'ElasticNet']
     paired = []
     for name in order:
         fz = idx[('frozen', name)]['accuracy']; ft = idx[('finetuned', name)]['accuracy']
