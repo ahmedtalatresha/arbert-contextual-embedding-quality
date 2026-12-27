@@ -29,6 +29,11 @@ ft = []
 for fam, lab in [("SVM", "SVM"), (en, "ElasticNet")]:
     fam_rows = [(f"{lab}, seed {s}",) + get(f"finetuned|{fam}|seed{s}") for s in ("42", "7", "2024")]
     ft += sorted(fam_rows, key=lambda t: -t[1])
+if MODE != "submitted":
+    # the revised manuscript reports the cosine KNN in all three arms, so the fine-tuned panel carries
+    # its three seeds beside the SVM and the elastic-net logistic member (27 configurations in all)
+    ft += sorted([(f"KNN (cosine), seed {s}",) + get(f"finetuned|KNN_cosine_l2|seed{s}")
+                  for s in ("42", "7", "2024")], key=lambda t: -t[1])
 groups.append(("finetuned", ft))
 
 def draw(name, size, xlim, xticks, label_ci):

@@ -26,7 +26,7 @@ sorted by the displayed accuracy-minus-macro-F1 gap.
 | 10 | `figures/fig08_10_11_12_manuscript.py` with `figures/data_revised.json` | Best, mean and weakest accuracy per representation. |
 | 11 | `figures/fig08_10_11_12_manuscript.py` with `figures/data_revised.json` | Built from the eight rows of Table 15. |
 | 12 | `figures/fig08_10_11_12_manuscript.py` with `figures/data_revised.json` | Distribution with the 1.5 × IQR outliers named from the data. |
-| 14–15 | `figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv` | Per-configuration accuracy intervals and the forest plot. Pass `revised` for the manuscript's selection (cosine KNN, fine-tuned logistic elastic-net) or `submitted` for the version of 26 December 2026. |
+| 14–15 | `figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv` | Per-configuration accuracy intervals and the forest plot for the 27 configurations that have saved predictions. Pass `revised` for the manuscript's selection (cosine KNN in all three arms, fine-tuned logistic elastic-net) or `submitted` for the version of 26 December 2026, which drew 24. |
 | 16–17 | `figures/fig16_17_confusion_and_roc.py` and `statistical-analysis/` | Confusion matrices and one-versus-rest ROC curves from the committed prediction arrays. |
 | 18 | `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 | Projection saved as `figures/manuscript/Figure18.png`. The source notebook needs the full frozen embedding file to rerun. |
 
@@ -39,7 +39,7 @@ the submitted version are in [`../archive/figures_v73/producers/`](../archive/fi
 
 | Paper table | Producer or source | Output |
 | --- | --- | --- |
-| 8 | `tables/compute_totals.py` over the compute accounting file | Per-stage runtime, hardware and the two totals. |
+| 8 | `tables/compute_totals.py` over [`../results/compute_accounting.csv`](../results/compute_accounting.csv) | Per-stage runtime, hardware and the two totals: 19.12 GPU-hours and 60.99 CPU-hours. |
 | 9–11 | `tables/build_tables.py` | Sixteen-row banks for TF-IDF, frozen ARBERT and fine-tuned ARBERT. |
 | 12 | `../arabert-v2-arm/table_frozen_arabertv02_sixteen.csv` | Sixteen-row frozen AraBERT v2 table. |
 | 13 | `../results/tables/table13_knn_euclidean_reference.csv` | The Euclidean-KNN reference row of the submitted version. |
@@ -59,8 +59,9 @@ Tables 1–7 are the background and methods tables, with no generated result art
 holds the same values under a `label` header, one integer per line. Both are in the same document
 order as the `y_test` and `pred` arrays stored in `tables/fit_*.npz`, so a stored accuracy can be
 recomputed as `mean(y_test == pred)` without opening the archives for the labels. The published runs
-themselves are in this directory too: `tables/predictions.json`, `tables/predictions_svm.json` and
-`tables/predictions_enet.json` hold the per-document predictions behind Tables 9 to 11 and Table 19,
+themselves are in this directory too: `tables/predictions.json`, `tables/predictions_svm.json`,
+`tables/predictions_enet.json` and `tables/predictions_word2vec.json` hold the per-document predictions
+behind Tables 9 to 11, Table 14 and Table 19,
 and `mean(y_test == pred)` against `y_test.npy` reproduces every stored accuracy. The `fit_*.npz`
 archives hold a separate re-run whose `pred` arrays give 95.57, 96.23 and 96.76 per cent rather than
 the published 95.63, 96.18 and 96.85. Class counts: 0 = 2009 (Culture), 1 = 2395 (Diverse),

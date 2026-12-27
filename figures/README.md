@@ -17,8 +17,8 @@ File names and captions follow the revised manuscript. The images embedded in th
 | 11 | `manuscript/Figure11.png` | Test accuracy of the eight classifiers common to all three representations | `producers/figures/fig08_10_11_12_manuscript.py` with `producers/figures/data_revised.json`, from Table 15 |
 | 12 | `manuscript/Figure12.png` | Distribution of accuracy across classifiers, by representation | `producers/figures/fig08_10_11_12_manuscript.py` with `producers/figures/data_revised.json` |
 | 13 | `manuscript/Figure13.png` | Accuracy and macro-F1 of the best configuration, fine-tuned ARBERT with LSTM | `producers/figures/fig09_10_13_mean_and_profile.py` |
-| 14 | `manuscript/Figure14.png` | Test accuracy with 95% bootstrap intervals for the 24 configurations with retained predictions | `producers/figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv`, mode `revised` |
-| 15 | `manuscript/Figure15.png` | Bootstrap 95% confidence intervals for the same 24 configurations | `producers/figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv`, mode `revised` |
+| 14 | `manuscript/Figure14.png` | Test accuracy with 95% bootstrap intervals for the 27 configurations with retained predictions | `producers/figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv`, mode `revised` |
+| 15 | `manuscript/Figure15.png` | Bootstrap 95% confidence intervals for the same 27 configurations | `producers/figures/fig14_15_manuscript.py` with `producers/tables/bootstrap_available_configs.csv`, mode `revised` |
 | 16 | `manuscript/Figure16.png` | Confusion matrices for TF-IDF with BiLSTM, frozen ARBERT with BiLSTM and fine-tuned ARBERT with LSTM | `producers/figures/fig16_17_confusion_and_roc.py` |
 | 17 | `manuscript/Figure17.png` | One-versus-rest ROC curves for those three configurations | `producers/figures/fig16_17_confusion_and_roc.py` and `statistical-analysis/` notebook |
 | 18 | `manuscript/Figure18.png` | Two-dimensional projection of frozen and fine-tuned representations | `analysis/analysis-probe-separability-alpha.ipynb`, cell 8 |
