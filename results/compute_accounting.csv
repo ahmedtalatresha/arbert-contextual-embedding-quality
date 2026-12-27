@@ -1,6 +1,6 @@
 stage,category,notebook_or_run,version,version_message,status,device,seconds,hours,basis
 20% pilot: evaluation,eval,"pilot evaluation (Kaggle, arbert-finetuned-last-v3)",0,classifier bank on TF-IDF/frozen/pilot,unrecorded,GPU,0,0.0,unrecorded: notebook not in the readable set
-AraBERT v2 arm,eval,AraBERT v2 arm run,1,sixteen classifiers,measured,GPU,9601,2.667,measured (Kaggle version runtime)
+AraBERT v2 arm,eval,AraBERT v2 arm run,1,Save & Run All,success,GPU T4 x2,9601,2.667,measured (Kaggle version runtime)
 External SANAD validation,eval,evaluation-external-sanad-check,2,Save & Run All • Diff: +1 -1,failed,GPU T4 x2,4380,1.217,measured (Kaggle version runtime)
 External SANAD validation,eval,evaluation-external-sanad-check,4,Save & Run All • Diff: +1 -1,failed,GPU T4 x2,1365,0.379,measured (Kaggle version runtime)
 External SANAD validation,eval,evaluation-external-sanad-check,6,Save & Run All • Diff: +48 -17,failed,GPU T4 x2,28,0.008,measured (Kaggle version runtime)
