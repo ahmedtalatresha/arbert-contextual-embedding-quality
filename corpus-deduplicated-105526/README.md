@@ -7,7 +7,7 @@ document text is stored here.
 
 ## The corpus file
 
-`arabic_dataset_classifiction.csv`, 302 MB, two columns: `text` and `targe` (the label, 0-4).
+`arabic_dataset_classifiction.csv`, 310.11 MB, two columns: `text` and `targe` (the label, 0-4). The dataset is Public at https://www.kaggle.com/datasets/ahmedresha/arabic-dataset-classifiction, licence Attribution 4.0 International (CC BY 4.0).
 
 **The file is not in this repository.** It is over GitHub's 100 MB limit and does not belong in git.
 It is published on Kaggle; [`../datasets.md`](../datasets.md) carries the link. Any path in this tree
