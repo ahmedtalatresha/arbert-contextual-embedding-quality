@@ -34,8 +34,9 @@ manuscript reports the masked mean as the setting the arms use and does not prin
 ## `tfidf_neural_failed/`
 
 The TF-IDF neural export whose run failed twice, first on an indentation error and then on a CUDA
-device with the GPU switched off. The TF-IDF neural rows come from the full-corpus neural notebook on
-Kaggle; this export is kept because its failure is part of the run history.
+device with the GPU switched off. It is not re-run: the seven neural rows of Table 9 come from version 2
+of the Kaggle notebook [evaluation DL TF-IDF full corpus](https://www.kaggle.com/code/ahmedresha/evaluation-dl-tf-idf-full-corpus),
+and this export is kept because its failure is part of the run history.
 
 ## `elasticnet_regression/`
 
