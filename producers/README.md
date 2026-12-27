@@ -1,5 +1,7 @@
 # Producers for the current manuscript
 
+Paper: Tables 8 to 20 and Figures 1 to 18.
+
 This file maps the producer scripts and committed result files to the manuscript's figure and table
 numbers. `build_tables.py` generates Tables 9–11 and 14–18. Table 12 is the AraBERT v2 CSV in
 `arabert-v2-arm/`, Table 13 the Euclidean-KNN reference row, Table 19 the committed McNemar CSV and

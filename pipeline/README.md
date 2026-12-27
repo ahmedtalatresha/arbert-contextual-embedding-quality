@@ -1,5 +1,7 @@
 # End-to-end pipeline
 
+Paper: Sections 3 and 4 (method and experimental design).
+
 `pipeline-arbert-end-to-end.ipynb` is the whole study in one notebook: corpus and split, the three
 representations, the classifier bank, the metrics. One configuration block, every stage in run order,
 and explicit guards that assert the split the notebook consumes is the split on disk.

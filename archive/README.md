@@ -1,5 +1,7 @@
 # Archive
 
+Paper: none. This material is what the revised manuscript no longer reports.
+
 Material that the revised manuscript no longer reports, kept so the earlier version can be read and
 redrawn. Nothing here is the source of a number in the current tables or figures.
 

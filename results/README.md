@@ -1,5 +1,7 @@
 # Results
 
+Paper: Tables 8 to 20.
+
 This folder holds the machine-readable result files and the table outputs, numbered as the revised
 manuscript numbers them. Proportions are stored as decimals in Tables 9–11, 14–16, 18 and 20;
 Tables 13 and 17 use the percentage formatting shown in the manuscript, and Table 19 stores its

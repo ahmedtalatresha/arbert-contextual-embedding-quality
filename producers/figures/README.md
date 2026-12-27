@@ -1,5 +1,7 @@
 # Producer for manuscript Figures 8, 10, 11 and 12
 
+Paper: Figures 8, 10, 11, 12, 14 and 15.
+
     python fig08_10_11_12_manuscript.py data_revised.json <outdir> 7.4
 
 writes Figure08.png, Figure10.png, Figure11.png and Figure12.png at 1200 dpi with the manuscript's pixel sizes

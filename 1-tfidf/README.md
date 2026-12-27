@@ -1,5 +1,7 @@
 # 1 - TF-IDF representation
 
+Paper: Table 9, and the TF-IDF series of Figures 8, 10, 11 and 12.
+
 Lexical representation: 5,000 features, 1-2 grams, fitted on the 73,868 training rows only, then
 applied unchanged to validation and test.
 

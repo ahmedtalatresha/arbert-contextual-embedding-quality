@@ -1,5 +1,7 @@
 # Results for this representation
 
+Paper: the fine-tuned rows of Tables 6, 11 and 17.
+
 The master result files live one level up, in [`../../results/`](../../results/), because every table
 and figure in the paper spans all three representations and is drawn from the same file.
 The sixteen fine-tuned rows of the master table are the `representation == finetuned` rows, each with its standard deviation over the three seeds.

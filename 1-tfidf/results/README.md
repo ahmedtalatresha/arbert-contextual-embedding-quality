@@ -1,5 +1,7 @@
 # Results for this representation
 
+Paper: the TF-IDF rows of Tables 9 and 17.
+
 The master result files live one level up, in [`../../results/`](../../results/), because every table
 and figure in the paper spans all three representations and is drawn from the same file.
 The sixteen TF-IDF rows of the master table are the `representation == tfidf` rows.

@@ -1,5 +1,7 @@
 # Corpus and partition: 105,526 documents
 
+Paper: Section 3 (corpus and partition) and Figures 2 to 4.
+
 The corpus, the partition used in every experiment, and the scripts and audits behind both. No
 document text is stored here.
 

@@ -1,5 +1,7 @@
 # 3 - Fine-tuned ARBERT, full corpus
 
+Paper: Table 11, Table 6 and the fine-tuned series of Figures 8, 10, 11 and 12.
+
 The arm behind the paper's numbers: `UBC-NLP/ARBERT` fine-tuned on the full training split, 73,868
 rows, three seeds (42, 7, 2024), 3 epochs, best checkpoint selected on validation accuracy. The split is
 identical across seeds; only initialisation, dropout and batch order change.

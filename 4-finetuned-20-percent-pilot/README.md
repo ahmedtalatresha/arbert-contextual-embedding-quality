@@ -1,5 +1,7 @@
 # 4 - Fine-tuned ARBERT, 20 per cent pilot
 
+Paper: none. The pilot is outside the reported results.
+
 An earlier run of the same experiment on a fifth of the corpus. **Nothing in the paper's reported
 numbers comes from this folder.** It is kept because the two original notebooks live here, and because
 the pilot checkpoint is the one that can be published as a single downloadable file.

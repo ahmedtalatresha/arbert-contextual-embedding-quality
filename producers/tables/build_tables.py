@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Tables 8-10 and 13-17 of the paper from the committed results files. Table 12 is documented separately as partial, and Table 18 is the committed McNemar CSV.
+"""Build Tables 9-11 and 14-18 of the paper from the committed results files. Table 12 is the AraBERT v2 CSV, Table 13 the Euclidean-KNN reference row, Table 19 the committed McNemar CSV and Table 20 the ablation matrix.
 
 Inputs (all in results/ or results/tables/ of the repository):
   all_results_full_corpus.csv     48 rows: 16 classifiers x 3 ARBERT representations
@@ -48,19 +48,8 @@ def load_all():
     for r in rows:
         r['accuracy'] = float(r['accuracy'])
         r['macro_f1'] = float(r['macro_f1'])
-    # The published sixteen-row TF-IDF and frozen banks use the logistic ElasticNet
-    # variant where it was computed; all_results_full_corpus.csv retains the older
-    # regression rows for those two arms. Replace only those two cells from the
-    # committed metric file. Fine-tuned ElasticNet remains the three-seed regression.
-    metric_path = os.path.join(HERE, '..', '..', 'results', 'metrics_classical_full.csv')
-    metrics = {r['key']: r for r in read_csv(metric_path)}
-    variant_keys = {'tfidf': 'tfidf|ElasticNet_logistic',
-                    'frozen': 'frozen|masked|ElasticNet_logistic'}
-    for r in rows:
-        if r['classifier'] == 'ElasticNet' and r['representation'] in variant_keys:
-            m = metrics[variant_keys[r['representation']]]
-            r['accuracy'] = float(m['acc'])
-            r['macro_f1'] = float(m['macro_f1'])
+    # all_results_full_corpus.csv already carries the selected variant of each family: the cosine KNN
+    # and the logistic member of the elastic-net family, in all three arms.
     return rows
 
 

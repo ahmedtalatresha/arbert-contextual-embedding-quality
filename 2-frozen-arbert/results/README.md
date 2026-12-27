@@ -1,5 +1,7 @@
 # Results for this representation
 
+Paper: the frozen rows of Tables 10 and 17.
+
 The master result files live one level up, in [`../../results/`](../../results/), because every table
 and figure in the paper spans all three representations and is drawn from the same file.
 The sixteen frozen rows of the master table are the `representation == frozen` rows.

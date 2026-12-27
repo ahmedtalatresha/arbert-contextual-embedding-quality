@@ -1,5 +1,7 @@
 # Word2Vec arm
 
+Paper: the Word2Vec rows of Table 14.
+
 An arm outside the paper's main comparison: CBOW and skip-gram vectors on the same partition,
 evaluated with eleven classical classifiers.
 

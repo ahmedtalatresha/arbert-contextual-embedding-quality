@@ -1,5 +1,7 @@
 # External check on SANAD
 
+Paper: Section 4.8 (the external check).
+
 A limited external check of the paper's central comparison on a different Arabic corpus: one seed,
 three arms (TF-IDF, frozen ARBERT, fine-tuned ARBERT), one downstream architecture, the same protocol.
 

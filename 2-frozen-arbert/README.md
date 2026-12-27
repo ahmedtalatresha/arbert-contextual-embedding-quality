@@ -1,5 +1,7 @@
 # 2 - Frozen ARBERT representation
 
+Paper: Table 10, and the frozen series of Figures 8, 10, 11 and 12.
+
 `UBC-NLP/ARBERT` used as a fixed encoder: no fine-tuning, the encoder weights untouched, three poolings
 (unmasked mean, masked mean, CLS) with masked mean reported as the main setting.
 

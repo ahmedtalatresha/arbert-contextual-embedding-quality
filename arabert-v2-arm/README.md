@@ -1,5 +1,7 @@
 # Frozen AraBERT v2 arm
 
+Paper: Table 12, and the AraBERT v2 row of Table 14.
+
 The arm uses `aubmindlab/bert-base-arabertv02` as a frozen encoder, without fine-tuning. Its code is
 the Kaggle notebook [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen),
 which writes this directory's CSV.
