@@ -27,7 +27,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'results', 'compute_accounting.csv')
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'results', 'tables', 'compute_totals.csv')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'results', 'tables', 'table08_compute_totals.csv')
 
 COUNTED = ('success', 'measured', 'estimated')
 # the SANAD external check ran twice on the same protocol; version 5 is the run the paper reports

@@ -21,19 +21,19 @@ T = os.path.join(ROOT, 'results', 'tables')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(T, 'manuscript_tables.xlsx')
 
 SHEETS = [
-    ('Table08_Compute', os.path.join(T, 'compute_totals.csv')),
-    ('Table09_TFIDF', os.path.join(T, 'table08_tfidf_sixteen.csv')),
-    ('Table10_Frozen', os.path.join(T, 'table09_frozen_sixteen.csv')),
-    ('Table11_Finetuned', os.path.join(T, 'table10_finetuned_sixteen.csv')),
-    ('Table12_AraBERTv2', os.path.join(ROOT, 'arabert-v2-arm', 'table_frozen_arabertv02_sixteen.csv')),
+    ('Table08_Compute', os.path.join(T, 'table08_compute_totals.csv')),
+    ('Table09_TFIDF', os.path.join(T, 'table09_tfidf_sixteen.csv')),
+    ('Table10_Frozen', os.path.join(T, 'table10_frozen_sixteen.csv')),
+    ('Table11_Finetuned', os.path.join(T, 'table11_finetuned_sixteen.csv')),
+    ('Table12_AraBERTv2', os.path.join(ROOT, 'arabert-v2-arm', 'table12_frozen_arabertv02_sixteen.csv')),
     ('Table13_KNNReference', os.path.join(T, 'table13_knn_euclidean_reference.csv')),
-    ('Table14_Summary', os.path.join(T, 'table13_representation_summary.csv')),
-    ('Table15_Classical', os.path.join(T, 'table14_accuracy_across_representations.csv')),
-    ('Table16_PairedGain', os.path.join(T, 'table15_frozen_vs_finetuned.csv')),
-    ('Table17_AccMacroF1', os.path.join(T, 'table16_accuracy_macro_f1.csv')),
-    ('Table18_PerClass', os.path.join(T, 'table17_per_class.csv')),
-    ('Table19_McNemar', os.path.join(T, 'table18_mcnemar_svm_fixed.csv')),
-    ('Table20_Ablation', os.path.join(T, 'ablation_matrix.csv')),
+    ('Table14_Summary', os.path.join(T, 'table14_representation_summary.csv')),
+    ('Table15_Classical', os.path.join(T, 'table15_accuracy_across_representations.csv')),
+    ('Table16_PairedGain', os.path.join(T, 'table16_frozen_vs_finetuned.csv')),
+    ('Table17_AccMacroF1', os.path.join(T, 'table17_accuracy_macro_f1.csv')),
+    ('Table18_PerClass', os.path.join(T, 'table18_per_class.csv')),
+    ('Table19_McNemar', os.path.join(T, 'table19_mcnemar_svm_fixed.csv')),
+    ('Table20_Ablation', os.path.join(T, 'table20_ablation_matrix.csv')),
 ]
 
 

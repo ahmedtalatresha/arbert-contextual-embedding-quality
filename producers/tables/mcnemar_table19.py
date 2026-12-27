@@ -1,12 +1,9 @@
-"""Recompute the paired tests reported with Table 19 (preprocessing ablation).
+"""Recompute Table 19 (paired comparisons on the retained per-document predictions).
 
-Reads the four frozen-SVM prediction arrays in predictions/ablation/ and the
-test labels in producers/tables/y_test.npy, and prints, for each preprocessing
-variant against raw text, b, c, the McNemar chi-square with continuity
-correction, its p value, and the Holm-adjusted p over the three comparisons.
-
-The Holm correction is applied to the chi-square p values, which is the same
-basis Table 18 uses, so the two tables are one statistic.
+Reads the published prediction arrays in predictions/ and the test labels in
+producers/tables/y_test.npy, and prints b, c, the McNemar chi-square with
+continuity correction, its p value, and the Holm-adjusted p over the three
+comparisons -- the same statistic and the same correction the paper reports.
 
 Run from the repository root:  python producers/tables/mcnemar_table19.py
 """
@@ -19,9 +16,11 @@ from scipy.stats import chi2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-ARMS = [("normalised", "frozen_svm_norm.npy"),
-        ("stop-word removal", "frozen_svm_nostop.npy"),
-        ("ISRI stemming", "frozen_svm_stem.npy")]
+PAIRS = [
+    ("TF-IDF SVM", "frozen ARBERT SVM", "tfidf_SVM.npy", "frozen_SVM.npy"),
+    ("TF-IDF SVM", "fine-tuned ARBERT SVM", "tfidf_SVM.npy", "finetuned_svm_seed42.npy"),
+    ("frozen ARBERT SVM", "fine-tuned ARBERT SVM", "frozen_SVM.npy", "finetuned_svm_seed42.npy"),
+]
 
 
 def load(path):
@@ -33,33 +32,31 @@ def load(path):
 
 def main():
     y = load(os.path.join("producers", "tables", "y_test.npy"))
-    raw = load(os.path.join("predictions", "ablation", "frozen_svm_raw.npy"))
-    if len(raw) != len(y):
-        sys.exit(f"length mismatch: raw {len(raw)}, y_test {len(y)}")
-    raw_ok = raw == y
-
     rows = []
-    for name, filename in ARMS:
-        arm = load(os.path.join("predictions", "ablation", filename))
-        if len(arm) != len(y):
-            sys.exit(f"length mismatch: {filename} {len(arm)}, y_test {len(y)}")
-        arm_ok = arm == y
-        only_arm = int(np.sum(~raw_ok & arm_ok))   # b
-        only_raw = int(np.sum(raw_ok & ~arm_ok))   # c
-        stat = (abs(only_arm - only_raw) - 1) ** 2 / (only_arm + only_raw)
-        rows.append((name, only_arm, only_raw, stat, chi2.sf(stat, 1)))
+    for name_a, name_b, file_a, file_b in PAIRS:
+        a, b = load(os.path.join("predictions", file_a)), load(os.path.join("predictions", file_b))
+        if not (len(a) == len(b) == len(y)):
+            sys.exit(f"length mismatch: {file_a} {len(a)}, {file_b} {len(b)}, y_test {len(y)}")
+        correct_a, correct_b = a == y, b == y
+        only_a = int(np.sum(correct_a & ~correct_b))   # b
+        only_b = int(np.sum(~correct_a & correct_b))   # c
+        stat = (abs(only_a - only_b) - 1) ** 2 / (only_a + only_b)
+        rows.append((name_a, name_b, only_a, only_b, stat, chi2.sf(stat, 1)))
 
-    order = sorted(range(len(rows)), key=lambda i: rows[i][4])
+    # Holm over the three comparisons.
+    order = sorted(range(len(rows)), key=lambda i: rows[i][5])
     holm = [None] * len(rows)
     running = 0.0
     for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(rows) - rank) * rows[i][4]))
+        adjusted = min(1.0, (len(rows) - rank) * rows[i][5])
+        running = max(running, adjusted)
         holm[i] = running
 
-    print(f"n = {len(y)} documents; comparisons against raw text\n")
-    print(f"{'variant':20s} {'b':>5s} {'c':>5s} {'chi2':>9s} {'p':>11s} {'Holm p':>11s}")
-    for (name, only_arm, only_raw, stat, p), adj in zip(rows, holm):
-        print(f"{name:20s} {only_arm:5d} {only_raw:5d} {stat:9.2f} {p:11.3e} {adj:11.3e}")
+    print(f"n = {len(y)} documents\n")
+    print(f"{'comparison':52s} {'b':>5s} {'c':>5s} {'chi2':>9s} {'p':>11s} {'Holm p':>11s}")
+    for (name_a, name_b, only_a, only_b, stat, p), adj in zip(rows, holm):
+        label = f"{name_a} vs {name_b}"
+        print(f"{label:52s} {only_a:5d} {only_b:5d} {stat:9.2f} {p:11.3e} {adj:11.3e}")
 
 
 if __name__ == "__main__":

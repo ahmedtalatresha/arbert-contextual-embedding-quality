@@ -6,7 +6,7 @@ The arm uses `aubmindlab/bert-base-arabertv02` as a frozen encoder, without fine
 the Kaggle notebook [evaluation AraBERT v2 sixteen classifiers frozen](https://www.kaggle.com/code/ahmedresha/evaluation-arabert-v2-sixteen-classifiers-frozen),
 which writes this directory's CSV.
 
-[`table_frozen_arabertv02_sixteen.csv`](table_frozen_arabertv02_sixteen.csv) is the sixteen-row
+[`table12_frozen_arabertv02_sixteen.csv`](table12_frozen_arabertv02_sixteen.csv) is the sixteen-row
 results table for this arm, behind paper Table 12.
 
 ## Results

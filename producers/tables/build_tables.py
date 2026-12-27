@@ -4,7 +4,6 @@
 Inputs (all in results/ or results/tables/ of the repository):
   all_results_full_corpus.csv     48 rows: 16 classifiers x 3 ARBERT representations
   word2vec_table.csv              18 rows x 2 Word2Vec representations
-  bootstrap_available_configs.csv the variant rows needed for the better-variant column
   ../../arabert-v2-arm/table_frozen_arabertv02_sixteen.csv 16 AraBERT v2 rows for Table 13
   fit_{tfidf,frozen,finetuned}.npz  stored per-document predictions for Table 17
 
@@ -59,19 +58,6 @@ def load_all():
     return rows
 
 
-def load_variants():
-    """Family-maximum accuracy per arm, using the variant rows where they exist."""
-    rows = read_csv(os.path.join(HERE, 'bootstrap_available_configs.csv'))
-    best = {}
-    for r in rows:
-        arm = r['key'].split('|')[0]
-        clf = r['key'].split('|')[1] if arm == 'finetuned' else r['key'].split('|')[-1]
-        fam = (clf.replace('_cosine_l2', '').replace('_logistic', '')
-                  .replace('_euclidean_standardised', '').replace('_regression_rounded', ''))
-        best.setdefault((arm, fam), []).append(float(r['accuracy']))
-    return {k: max(v) for k, v in best.items()}
-
-
 # ---------------------------------------------------------------- Tables 8, 9, 10
 def table_by_arm(rows, arm):
     by = {pretty(r['classifier']): r for r in rows if r['representation'] == arm}
@@ -85,19 +71,19 @@ def table_by_arm(rows, arm):
 
 
 # ---------------------------------------------------------------- Table 13
-def table13(rows, variants):
+def table14(rows):
     def stats(vals):
         a = np.array(vals)
         return [a.mean(), a.std(ddof=0), a.min(), a.max()]
 
     out = [['Representation', 'Mean Acc.', 'Std Acc.', 'Min Acc.', 'Max Acc.',
-            'Mean macro-F1', 'Std macro-F1', 'Mean Acc. (better variant)']]
+            'Mean macro-F1', 'Std macro-F1']]
     groups = []
     famrows_by_label = {}
     for arm in ARMS:
         sub = [r for r in rows if r['representation'] == arm]
         groups.append((ARMNAME[arm] + (' (16)' if arm == 'tfidf' else ' (16)'), sub))
-    v2_path = os.path.join(HERE, '..', '..', 'arabert-v2-arm', 'table_frozen_arabertv02_sixteen.csv')
+    v2_path = os.path.join(HERE, '..', '..', 'arabert-v2-arm', 'table12_frozen_arabertv02_sixteen.csv')
     v2 = read_csv(v2_path)
     if len(v2) != 16:
         raise ValueError('Table 13 expects 16 AraBERT v2 configurations, got %d' % len(v2))
@@ -126,22 +112,13 @@ def table13(rows, variants):
         sub = bylabel[label]
         acc = stats([r['accuracy'] for r in sub])
         f1 = stats([r['macro_f1'] for r in sub])
-        arm = sub[0]['representation']
-        fam = {}
-        famrows = famrows_by_label.get(label, sub)
-        for r in famrows:
-            f = famkey(pretty(r['classifier']))
-            fam[f] = max(fam.get(f, 0.0), r['accuracy'])
-        for (a, f), v in variants.items():
-            if a == arm and f in fam and arm in ('tfidf', 'frozen'):
-                fam[f] = max(fam[f], v)
         out.append([label, '%.4f' % acc[0], '%.4f' % acc[1], '%.4f' % acc[2], '%.4f' % acc[3],
-                    '%.4f' % f1[0], '%.4f' % f1[1], '%.4f' % (sum(fam.values()) / len(fam))])
+                    '%.4f' % f1[0], '%.4f' % f1[1]])
     return out
 
 
 # ---------------------------------------------------------------- Table 14
-def table14(rows):
+def table15(rows):
     out = [['Model', 'TF-IDF', 'Frozen ARBERT', 'Fine-tuned ARBERT']]
     idx = {(r['representation'], pretty(r['classifier'])): r for r in rows}
     for name in ['DecisionTree', 'ExtraTrees', 'HistGradientBoosting', 'KNN', 'LightGBM',
@@ -151,7 +128,7 @@ def table14(rows):
 
 
 # ---------------------------------------------------------------- Table 15
-def table15(rows):
+def table16(rows):
     out = [['Model', 'Frozen ARBERT', 'Fine-tuned ARBERT', 'Gain (pp)']]
     idx = {(r['representation'], pretty(r['classifier'])): r for r in rows}
     order = ['DecisionTree', 'ExtraTrees', 'RandomForest', 'SVM', 'KNN', 'HistGradientBoosting',
@@ -172,7 +149,7 @@ def table15(rows):
 
 
 # ---------------------------------------------------------------- Table 17
-def table17(npz_dir):
+def table18(npz_dir):
     from sklearn.metrics import precision_recall_fscore_support, accuracy_score, roc_auc_score
     from sklearn.preprocessing import label_binarize
     classes = ['Culture', 'Diverse', 'Economy', 'Politics', 'Sports']
@@ -190,7 +167,7 @@ def table17(npz_dir):
 
 
 
-def table16(rows):
+def table17(rows):
     """Table 16: all 48 configurations, descending by accuracy minus macro-F1."""
     rep = {'tfidf': 'TF-IDF', 'frozen': 'Frozen ARBERT', 'finetuned': 'Fine-tuned ARBERT'}
     out = [['Configuration', 'Accuracy (%)', 'macro-F1 (%)', 'Accuracy minus macro-F1 (pp)']]
@@ -214,13 +191,12 @@ def write(name, table):
 
 if __name__ == '__main__':
     rows = load_all()
-    variants = load_variants()
-    for arm, name in (('tfidf', 'table08_tfidf_sixteen.csv'),
-                      ('frozen', 'table09_frozen_sixteen.csv'),
-                      ('finetuned', 'table10_finetuned_sixteen.csv')):
+    for arm, name in (('tfidf', 'table09_tfidf_sixteen.csv'),
+                      ('frozen', 'table10_frozen_sixteen.csv'),
+                      ('finetuned', 'table11_finetuned_sixteen.csv')):
         write(name, table_by_arm(rows, arm))
-    write('table13_representation_summary.csv', table13(rows, variants))
-    write('table14_accuracy_across_representations.csv', table14(rows))
-    write('table15_frozen_vs_finetuned.csv', table15(rows))
-    write('table16_accuracy_macro_f1.csv', table16(rows))
-    write('table17_per_class.csv', table17(HERE))
+    write('table14_representation_summary.csv', table14(rows))
+    write('table15_accuracy_across_representations.csv', table15(rows))
+    write('table16_frozen_vs_finetuned.csv', table16(rows))
+    write('table17_accuracy_macro_f1.csv', table17(rows))
+    write('table18_per_class.csv', table18(HERE))
