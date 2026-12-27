@@ -12,8 +12,9 @@ What counts, and why:
 - only rows whose status is success, measured or estimated: a failed run or a run that never started
   does not describe work the paper used;
 - the SANAD external check is counted from the run the paper reports, version 5 of the McNemar
-  notebook (2.443 h); version 7 of the earlier notebook repeated the same check and is dropped below,
-  so the experiment is never billed twice;
+  notebook (8,823.7 s, 2.451 h, the Kaggle banner time like every other row here); every run of the
+  earlier notebook repeated the same check and is dropped below, so the experiment is never billed
+  twice;
 - a device that names a GPU counts as GPU time and everything else as CPU time, with no multiplier
   for a two-card session: the notebooks that ran on a T4 x2 session used one card (the loops are not
   data-parallel), so the wall clock is the machine time they occupied.
@@ -30,8 +31,9 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'results', 'compu
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'results', 'tables', 'table08_compute_totals.csv')
 
 COUNTED = ('success', 'measured', 'estimated')
-# the SANAD external check ran twice on the same protocol; version 5 is the run the paper reports
-DROPPED = [('External SANAD validation', '7')]
+# the SANAD external check ran on two notebooks; only the later one is the source of the paper's
+# numbers, so every run of the earlier notebook is superseded whatever its version
+SUPERSEDED_RUNS = ('evaluation-external-sanad-check',)
 
 
 def is_gpu(device):
@@ -39,7 +41,7 @@ def is_gpu(device):
 
 
 def dropped(row):
-    return any(row['stage'] == stage and row['version'] == version for stage, version in DROPPED)
+    return row['notebook_or_run'] in SUPERSEDED_RUNS
 
 
 def main():

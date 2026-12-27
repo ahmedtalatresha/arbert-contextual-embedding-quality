@@ -17,7 +17,8 @@ here. The run reads 45,500 text files, keeps 45,499 documents, and splits them 4
 
 ## Results
 
-The run took 146.6 minutes on one T4, from its first cell to its last fit.
+The run took 8,823.7 s on Kaggle (one T4); the notebook's own timer, which stops at the last fit,
+reads 146.6 minutes.
 
 | Arm | Accuracy (%) | Macro-F1 (%) | Fit (s) | Representation (s) |
 | --- | --- | --- | --- | --- |
@@ -45,7 +46,7 @@ All three comparisons stay significant after the Holm correction.
 | `split_info.json` | The corpus size, the split, the seed and the per-class counts. |
 | `pred_tfidf.npy`, `pred_frozen.npy`, `pred_finetuned.npy` | One int8 class label per test document, 4,550 each. |
 | `y_test.npy` | The test labels, 4,550 int8 values. |
-| `run_log.txt` | The run's own log, including the `TOTAL minutes 146.6` line the compute accounting uses. |
+| `run_log.txt` | The run's own log, including its `TOTAL minutes 146.6` line. |
 | `SHA256SUMS` | The checksum of each file above. |
 
 `representation_seconds` for the fine-tuned arm (6517.3 s) is in `external_check.csv`; `results.json`
