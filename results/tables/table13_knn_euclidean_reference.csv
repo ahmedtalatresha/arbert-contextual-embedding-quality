@@ -1,0 +1,4 @@
+Representation,Accuracy (%),Macro-F1 (%)
+TF-IDF,33.46,32.62
+Frozen ARBERT,95.44,94.22
+Fine-tuned ARBERT,96.75,95.87

@@ -1,6 +1,7 @@
 Configuration,Accuracy (%),macro-F1 (%),Accuracy minus macro-F1 (pp)
 Frozen ARBERT + DecisionTree,84.74,81.14,3.60
 TF-IDF + DecisionTree,87.43,84.08,3.35
+TF-IDF + KNN,93.18,91.40,1.78
 Fine-tuned ARBERT + ElasticNet,94.12,92.45,1.67
 TF-IDF + RandomForest,94.36,92.81,1.55
 Frozen ARBERT + ExtraTrees,94.54,93.05,1.49
@@ -15,7 +16,7 @@ TF-IDF + LightGBM,95.47,94.21,1.26
 TF-IDF + SVM,95.60,94.36,1.24
 TF-IDF + ElasticNet,95.48,94.24,1.24
 TF-IDF + GRU,95.53,94.29,1.24
-Frozen ARBERT + KNN,95.44,94.22,1.22
+Frozen ARBERT + KNN,95.43,94.20,1.23
 Frozen ARBERT + HistGradientBoosting,95.47,94.25,1.22
 TF-IDF + LSTM,95.60,94.38,1.22
 TF-IDF + BiGRU,95.60,94.39,1.21
@@ -46,4 +47,3 @@ Fine-tuned ARBERT + RandomForest,96.80,95.93,0.87
 Fine-tuned ARBERT + LSTM,96.85,95.98,0.87
 Fine-tuned ARBERT + BiLSTM,96.83,95.96,0.87
 Fine-tuned ARBERT + GRU,96.83,95.96,0.87
-TF-IDF + KNN,33.46,32.62,0.84
