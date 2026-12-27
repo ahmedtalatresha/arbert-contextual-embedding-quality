@@ -1,0 +1,332 @@
+menu
+Skip to
+content
+
+Create
+
+Home
+
+Competitions
+
+Benchmarks
+
+Arenas
+
+Game Arena
+
+Data Hub
+
+More
+
+Your Work
+
+Viewed
+
+evaluation AraBERT v2 sixteen classifiers frozen
+
+evaluation SANAD check predictions McNemar
+
+Fine-tuned ARBERT 20% pilot - not paper results
+
+notebookb2c585282f
+
+evaluation external SANAD check
+
+Edited
+
+Fine-tuned ARBERT 20% pilot - not paper results
+
+evaluation SANAD check predictions McNemar
+
+pipeline ARBERT end to end
+
+evaluation classical ML ElasticNet finetuned CPU
+
+evaluation classical ML and DL frozen and TF-IDF
+
+Bookmarks
+
+update
+1
+
+View Active Events
+
+​
+ahmed resha · 5h ago · 26 views · Private
+arrow_drop_up
+0
+lock
+Share
+edit
+Edit
+file_download
+Download
+more_vert
+evaluation AraBERT v2 sixteen classifiers frozen
+edit
+Notebook
+Input
+Output
+Logs
+Comments (0)
+Settings
+Logs
+file_download
+Download Logs
+check_circle
+Successfully ran in 9600.7s
+Accelerator
+
+GPU T4 x2
+
+Environment
+
+Latest Container Image
+
+Output
+
+324.56 MB
+
+Time
+	
+#
+	
+Log Message
+
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+0.00s - to python to disable frozen modules.
+
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+0.00s - to python to disable frozen modules.
+
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+[11:03:44] csv /kaggle/input/datasets/ahmedresha/arabic-dataset-classifiction/arabic_dataset_classifiction.csv
+
+[11:04:10] corpus rows after dedupe: 105526
+
+[11:04:10] test fingerprint abf0ba482bcefdc4d71a116d68101b7f
+
+[11:04:10] classes [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]; {'train': 73868, 'val': 15829, 'test': 15829}
+
+[11:04:35] device cuda
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mBertModel LOAD REPORT[0m from: aubmindlab/bert-base-arabertv02
+
+Key                                        | Status     |  | 
+
+-------------------------------------------+------------+--+-
+
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+[transformers] [1mBertModel LOAD REPORT[0m from: aubmindlab/bert-base-arabertv02
+
+Key                                        | Status     |  | 
+
+-------------------------------------------+------------+--+-
+
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+[11:24:59] train: (73868, 768) in 20.3 min
+
+[11:29:24] val: (15829, 768) in 4.4 min
+
+[11:33:48] test: (15829, 768) in 4.4 min
+
+[11:33:48] embeddings {'train': [73868, 768], 'val': [15829, 768], 'test': [15829, 768]}
+
+[11:34:10] KNN_cosine_l2                acc 0.9550  macro-F1 0.9428     17.4 s
+
+[11:34:32] KNN_euclidean_standardised   acc 0.9585  macro-F1 0.9471     21.2 s
+
+[11:41:22] DecisionTree                 acc 0.8577  macro-F1 0.8252    409.3 s
+
+[11:42:03] ExtraTrees                   acc 0.9481  macro-F1 0.9341     41.3 s
+
+[11:51:06] RandomForest                 acc 0.9492  macro-F1 0.9355    543.2 s
+
+[11:53:03] HistGradientBoosting         acc 0.9591  macro-F1 0.9482    116.8 s
+
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+
+  warnings.warn(
+
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+
+  warnings.warn(
+
+[11:54:48] LGBM                         acc 0.9597  macro-F1 0.9490    105.4 s
+
+/usr/local/lib/python3.13/dist-packages/xgboost/training.py:200: UserWarning: [11:54:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:794: 
+
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+
+/usr/local/lib/python3.13/dist-packages/xgboost/training.py:200: UserWarning: [11:54:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:794: 
+
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+
+[11:57:11] XGB                          acc 0.9601  macro-F1 0.9493    142.4 s
+
+[12:36:13] SVM                          acc 0.9538  macro-F1 0.9419   2341.0 s
+
+[12:36:14] ElasticNet_regression_rounded acc 0.4979  macro-F1 0.4073      1.3 s
+
+[13:12:44] ElasticNet_logistic          acc 0.9606  macro-F1 0.9499   2189.3 s
+
+[13:15:02] MLP                          acc 0.9643  macro-F1 0.9545    137.4 s
+
+[13:21:07] CNN                          acc 0.9608  macro-F1 0.9502    365.2 s
+
+[13:24:26] LSTM                         acc 0.9649  macro-F1 0.9552    198.8 s
+
+[13:29:21] BiLSTM                       acc 0.9644  macro-F1 0.9545    294.9 s
+
+[13:32:30] GRU                          acc 0.9644  macro-F1 0.9547    189.4 s
+
+[13:36:47] BiGRU                        acc 0.9658  macro-F1 0.9564    256.9 s
+
+[13:43:23] Transformer                  acc 0.9635  macro-F1 0.9534    396.2 s
+
+                        model  accuracy  macro_f1  seconds
+
+                        BiGRU  0.965822  0.956445    256.9
+
+                         LSTM  0.964875  0.955208    198.8
+
+                       BiLSTM  0.964432  0.954477    294.9
+
+                          GRU  0.964369  0.954715    189.4
+
+                          MLP  0.964306  0.954532    137.4
+
+                  Transformer  0.963485  0.953405    396.2
+
+                          CNN  0.960768  0.950203    365.2
+
+          ElasticNet_logistic  0.960579  0.949873   2189.3
+
+                          XGB  0.960073  0.949284    142.4
+
+                         LGBM  0.959694  0.948968    105.4
+
+         HistGradientBoosting  0.959126  0.948218    116.8
+
+   KNN_euclidean_standardised  0.958494  0.947100     21.2
+
+                KNN_cosine_l2  0.955019  0.942803     17.4
+
+                          SVM  0.953819  0.941937   2341.0
+
+                 RandomForest  0.949207  0.935460    543.2
+
+                   ExtraTrees  0.948133  0.934092     41.3
+
+                 DecisionTree  0.857729  0.825180    409.3
+
+ElasticNet_regression_rounded  0.497884  0.407316      1.3
+
+mean accuracy 0.9282  population SD 0.1070  n 18
+
+mean macro-F1 0.9116  population SD 0.1257
+
+BASE64 KNN_cosine_l2 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 KNN_euclidean_standardised 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 DecisionTree 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 ExtraTrees 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 RandomForest 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 HistGradientBoosting 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 LGBM 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 XGB 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 SVM 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 ElasticNet_regression_rounded 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 ElasticNet_logistic 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 MLP 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 CNN 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 LSTM 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 BiLSTM 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 GRU 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 BiGRU 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+BASE64 Transformer 15829 21108   [payload omitted: the decoded array is committed in predictions/ as arabertv2_<classifier>.npy]
+
+TOTAL minutes 159.7
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+
+[NbConvertApp] Writing 511371 bytes to __notebook__.ipynb
+
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+
+[NbConvertApp] Writing 829743 bytes to __results__.html
