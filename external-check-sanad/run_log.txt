@@ -1,0 +1,178 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[18:13:57] device cuda
+[18:13:57] cuda devices visible: 2
+[18:13:57]   cuda:0 Tesla T4
+[18:13:57]   cuda:1 Tesla T4
+[18:13:57] effective batch: fine-tuning 32, LSTM 64; cards used: 1
+[18:13:59] 45500 text files found
+[18:34:32] loaded 45499 documents; classes {'Culture': 6500, 'Finance': 6500, 'Medical': 6500, 'Politics': 6500, 'Religion': 6500, 'Sports': 6499, 'Tech': 6500}
+[18:34:35] split train/test 40949/4550 (expected 40949/4550), seed 42
+[18:35:39] tfidf train (40949, 5000)
+[18:36:26] tfidf epoch 10/30 loss 0.0014
+[18:36:59] tfidf epoch 20/30 loss 0.0011
+[18:37:32] tfidf epoch 30/30 loss 0.0001
+[18:37:32] tfidf: acc 0.9719  macro-F1 0.9719  104.8 s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mBertModel LOAD REPORT[0m from: UBC-NLP/ARBERT
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+[transformers] [1mBertModel LOAD REPORT[0m from: UBC-NLP/ARBERT
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[18:49:35] frozen embeddings (40949, 768) in 11.6 min
+[18:49:57] frozen epoch 10/30 loss 0.0366
+[18:50:19] frozen epoch 20/30 loss 0.0226
+[18:50:41] frozen epoch 30/30 loss 0.0148
+[18:50:41] frozen: acc 0.9789  macro-F1 0.9789  65.4 s
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: UBC-NLP/ARBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: UBC-NLP/ARBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[19:23:06] fine-tune epoch 1/3 loss 0.1037
+[19:55:29] fine-tune epoch 2/3 loss 0.0308
+[20:27:52] fine-tune epoch 3/3 loss 0.0182
+[20:27:52] fine-tuning took 97.2 min
+[20:39:40] finetuned epoch 10/30 loss 0.0050
+[20:40:01] finetuned epoch 20/30 loss 0.0037
+[20:40:23] finetuned epoch 30/30 loss 0.0029
+[20:40:23] finetuned: acc 0.9842  macro-F1 0.9842  65.0 s
+comparison                      b      c      chi2            p       Holm p
+tfidf vs frozen                88     56      6.67     0.009785     0.009785
+tfidf vs finetuned             95     39     22.57    2.021e-06    6.064e-06
+frozen vs finetuned            45     21      8.02     0.004639     0.009278
+      arm  accuracy  macro_f1  fit_seconds  representation_seconds
+    tfidf  0.971868  0.971861        104.8                    72.3
+   frozen  0.978901  0.978868         65.4                   698.9
+finetuned  0.984176  0.984164         65.0                  6517.3
+TOTAL minutes 146.6
+{
+ "results": {
+  "tfidf": {
+   "arm": "tfidf",
+   "accuracy": 0.9718681318681318,
+   "macro_f1": 0.9718614691725901,
+   "fit_seconds": 104.8,
+   "n_train": 40949,
+   "n_test": 4550,
+   "epochs": 30,
+   "representation_seconds": 72.3
+  },
+  "frozen": {
+   "arm": "frozen",
+   "accuracy": 0.9789010989010989,
+   "macro_f1": 0.9788682286223598,
+   "fit_seconds": 65.4,
+   "n_train": 40949,
+   "n_test": 4550,
+   "epochs": 30,
+   "representation_seconds": 698.9
+  },
+  "finetuned": {
+   "arm": "finetuned",
+   "accuracy": 0.9841758241758242,
+   "macro_f1": 0.9841641780878992,
+   "fit_seconds": 65.0,
+   "n_train": 40949,
+   "n_test": 4550,
+   "epochs": 30,
+   "representation_seconds": 6517.3
+  }
+ },
+ "mcnemar": [
+  {
+   "b": 88,
+   "c": 56,
+   "chi2": 6.673611111111111,
+   "p": 0.009785073204469962,
+   "comparison": "tfidf vs frozen",
+   "holm_p": 0.009785073204469962
+  },
+  {
+   "b": 95,
+   "c": 39,
+   "chi2": 22.574626865671643,
+   "p": 2.0213665985552466e-06,
+   "comparison": "tfidf vs finetuned",
+   "holm_p": 6.064099795665739e-06
+  },
+  {
+   "b": 45,
+   "c": 21,
+   "chi2": 8.015151515151516,
+   "p": 0.004638759277236351,
+   "comparison": "frozen vs finetuned",
+   "holm_p": 0.009277518554472702
+  }
+ ]
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 156758 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 454252 bytes to __results__.html

@@ -57,7 +57,7 @@ test document as the resampling unit.
 
 | Analysis | Result file | Producer | Notebook |
 | --- | --- | --- | --- |
-| External check on SANAD | `external-check-sanad/` | `external-check-sanad/evaluation-external-sanad-check.ipynb` | [evaluation SANAD check predictions McNemar](https://www.kaggle.com/code/ahmedresha/evaluation-sanad-check-predictions-mcnemar) (v2); [evaluation external SANAD check](https://www.kaggle.com/code/ahmedresha/evaluation-external-sanad-check) (v5 and v7, private; v5 is the run behind the SANAD numbers in the submitted version) is an earlier copy and not the source of these numbers. The rerun (Kaggle version 5 of evaluation-sanad-check-predictions-mcnemar) is in progress; its predictions, metrics and McNemar test will be committed here when it finishes. |
+| External check on SANAD | `external-check-sanad/` | `external-check-sanad/evaluation-sanad-check-predictions-mcnemar_v5.ipynb`, the code of version 5 | [evaluation SANAD check predictions McNemar](https://www.kaggle.com/code/ahmedresha/evaluation-sanad-check-predictions-mcnemar) (v5) |
 | Truncation and subword counts | `corpus-deduplicated-105526/truncation/truncation_token_counts.json` | `corpus-deduplicated-105526/truncation/truncation_token_counts.py` | [ARBERT truncation subword recount](https://www.kaggle.com/code/ahmedresha/arbert-truncation-subword-recount) (v2) |
 | Duplicate, near-duplicate and label audits | `corpus-deduplicated-105526/duplicates_removed.csv`, `rows_dropped_no_text.csv` | audit notebooks | [audit duplicate documents](https://www.kaggle.com/code/ahmedresha/audit-duplicate-documents) (v2); [audit near duplicate documents](https://www.kaggle.com/code/ahmedresha/audit-near-duplicate-documents) (v1); [audit labels](https://www.kaggle.com/code/ahmedresha/audit-labels) (v1) |
 | Corpus and split | `corpus-deduplicated-105526/split.json`, `split_indices.csv`, `test_fingerprint.json` | `corpus-deduplicated-105526/build_split.py` | [build deduplicated corpus with splits](https://www.kaggle.com/code/ahmedresha/build-deduplicated-corpus-with-splits) (v1) |
@@ -99,7 +99,7 @@ The rest are working notebooks: probes, drafts and superseded copies.
 | Bootstrap intervals | [evaluation bootstrap available configs](https://www.kaggle.com/code/ahmedresha/evaluation-bootstrap-available-configs) | 1 | Private | 2026-12-27 |
 | Preprocessing ablation | [ablation preprocessing variants](https://www.kaggle.com/code/ahmedresha/ablation-preprocessing-variants) | 2 | Public | 2026-12-19 |
 | Confusion matrices and ROC | [figures confusion matrices and roc](https://www.kaggle.com/code/ahmedresha/figures-confusion-matrices-and-roc) | 6 | Public | 2026-12-19 |
-| External SANAD check | [evaluation SANAD check predictions McNemar](https://www.kaggle.com/code/ahmedresha/evaluation-sanad-check-predictions-mcnemar) | 2 | Private | 2026-12-27 |
+| External SANAD check | [evaluation SANAD check predictions McNemar](https://www.kaggle.com/code/ahmedresha/evaluation-sanad-check-predictions-mcnemar) | 5 | Private | 2026-12-27 |
 | Word2Vec arm | [arbert word2vec arm full corpus](https://www.kaggle.com/code/ahmedresha/arbert-word2vec-arm-full-corpus) | 2 | Public | 2026-12-19 |
 | Alpha analysis and Figure 18 | [analysis probe separability alpha](https://www.kaggle.com/code/ahmedresha/analysis-probe-separability-alpha) | 1 | Public | 2026-12-19 |
 | Alpha analysis and Figure 18 | [ARBERT Figure 18 PCA t-SNE Coordinates](https://www.kaggle.com/code/ahmedresha/arbert-figure-18-pca-t-sne-coordinates) | 2 | Public | 2026-12-20 |

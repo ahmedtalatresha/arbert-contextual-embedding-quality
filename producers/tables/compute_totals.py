@@ -11,9 +11,9 @@ What counts, and why:
 
 - only rows whose status is success, measured or estimated: a failed run or a run that never started
   does not describe work the paper used;
-- the SANAD external check keeps version 5 (2.967 h) and drops version 7 (2.35 h): version 7 repeated
-  the same check and is superseded by the rerun that saves the per-document predictions, so counting
-  both would bill the same experiment twice;
+- the SANAD external check is counted from the run the paper reports, version 5 of the McNemar
+  notebook (2.443 h); version 7 of the earlier notebook repeated the same check and is dropped below,
+  so the experiment is never billed twice;
 - a device that names a GPU counts as GPU time and everything else as CPU time, with no multiplier
   for a two-card session: the notebooks that ran on a T4 x2 session used one card (the loops are not
   data-parallel), so the wall clock is the machine time they occupied.

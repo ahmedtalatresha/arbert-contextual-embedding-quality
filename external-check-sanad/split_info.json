@@ -1,0 +1,24 @@
+{
+ "total": 45499,
+ "train": 40949,
+ "test": 4550,
+ "seed": 42,
+ "classes": [
+  "Culture",
+  "Finance",
+  "Medical",
+  "Politics",
+  "Religion",
+  "Sports",
+  "Tech"
+ ],
+ "per_class": {
+  "Culture": 6500,
+  "Finance": 6500,
+  "Medical": 6500,
+  "Politics": 6500,
+  "Religion": 6500,
+  "Sports": 6499,
+  "Tech": 6500
+ }
+}

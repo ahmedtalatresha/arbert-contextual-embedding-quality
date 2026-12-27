@@ -1,0 +1,31 @@
+{
+ "tfidf": {
+  "arm": "tfidf",
+  "accuracy": 0.9718681318681318,
+  "macro_f1": 0.9718614691725901,
+  "fit_seconds": 104.8,
+  "n_train": 40949,
+  "n_test": 4550,
+  "epochs": 30,
+  "representation_seconds": 72.3
+ },
+ "frozen": {
+  "arm": "frozen",
+  "accuracy": 0.9789010989010989,
+  "macro_f1": 0.9788682286223598,
+  "fit_seconds": 65.4,
+  "n_train": 40949,
+  "n_test": 4550,
+  "epochs": 30,
+  "representation_seconds": 698.9
+ },
+ "finetuned": {
+  "arm": "finetuned",
+  "accuracy": 0.9841758241758242,
+  "macro_f1": 0.9841641780878992,
+  "fit_seconds": 65.0,
+  "n_train": 40949,
+  "n_test": 4550,
+  "epochs": 30
+ }
+}

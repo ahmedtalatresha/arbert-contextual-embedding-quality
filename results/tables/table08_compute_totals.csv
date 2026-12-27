@@ -8,9 +8,10 @@ Preprocessing ablation (Table 20),GPU,GPU T4 x2,2,4.937
 "TF-IDF and frozen classical bank, final full-corpus run",CPU,CPU,1,4.733
 "Pooling comparison, full corpus CPU rerun",CPU,CPU,1,4.433
 "Preprocessing ablation - norm_stem arm, classifier bank (KNN/DT/ET/SVC/LGBM/MLP)",CPU,CPU,1,3.175
-External SANAD validation,GPU,GPU T4 x2,1,2.967
 Preprocessing ablation - frozen-SVM stem refit,CPU,CPU,1,2.937
+AraBERT v2 arm,GPU,GPU,1,2.667
 "Preprocessing ablation - norm arm, classifier bank",CPU,CPU,1,2.630
+External SANAD validation,GPU,GPU T4 x2,1,2.443
 Preprocessing ablation - frozen-SVM raw/norm/nostop refit,CPU,CPU,1,2.375
 "Fine-tuned neural bank, three seeds",GPU,GPU T4 x2,1,2.312
 TF-IDF neural bank,GPU,GPU T4 x2,1,1.253
@@ -45,5 +46,5 @@ Run-A arrays and McNemar counts collector,CPU,CPU,1,0.006
 "Table 19 (McNemar, fixed SVM)",CPU,CPU (workspace sandbox),3,0.002
 Bootstrap confidence intervals (24 configurations),CPU,CPU (workspace sandbox),1,0.001
 "Table 20 (McNemar, preprocessing ablation)",CPU,CPU (workspace sandbox),1,0.000
-Total GPU,GPU,,,19.12
+Total GPU,GPU,,,21.26
 Total CPU,CPU,,,60.99
