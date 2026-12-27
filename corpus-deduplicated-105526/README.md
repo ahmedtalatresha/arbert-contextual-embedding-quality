@@ -7,7 +7,9 @@ document text is stored here.
 
 ## The corpus file
 
-`arabic_dataset_classifiction.csv`, 310.11 MB, two columns: `text` and `targe` (the label, 0-4). The dataset is Public at https://www.kaggle.com/datasets/ahmedresha/arabic-dataset-classifiction, licence Attribution 4.0 International (CC BY 4.0).
+`arabic_dataset_classifiction.csv`, the raw upload the notebooks read: 111,728 rows, two columns, `text` and `targe` (the label, 0-4), 310.11 MB. It is a copy of the Mendeley record (CC BY 4.0), public on Kaggle at https://www.kaggle.com/datasets/ahmedresha/arabic-dataset-classifiction.
+
+The deduplicated copy with the split is a separate dataset, `arabic-news-corpus-deduplicated-105526`, which the page states as "Version 1 (302.46 MB)" and lists as three files: `README.md`, `corpus_deduplicated_with_splits.csv` and `split.json`.
 
 **The file is not in this repository.** It is over GitHub's 100 MB limit and does not belong in git.
 It is published on Kaggle; [`../datasets.md`](../datasets.md) carries the link. Any path in this tree
