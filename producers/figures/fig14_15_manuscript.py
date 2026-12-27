@@ -26,14 +26,10 @@ for arm, pref in [("tfidf", "tfidf|"), ("frozen", "frozen|masked|")]:
     groups.append((arm, sorted(g, key=lambda t: -t[1])))
 en = "ElasticNet" if MODE == "submitted" else "ElasticNet_logistic"
 ft = []
-for fam, lab in [("SVM", "SVM"), (en, "ElasticNet")]:
+FT = [("SVM", "SVM"), (en, "ElasticNet")] + ([("KNN_cosine_l2", "KNN (cosine)")] if MODE == "revised" else [])
+for fam, lab in FT:
     fam_rows = [(f"{lab}, seed {s}",) + get(f"finetuned|{fam}|seed{s}") for s in ("42", "7", "2024")]
     ft += sorted(fam_rows, key=lambda t: -t[1])
-if MODE != "submitted":
-    # the revised manuscript reports the cosine KNN in all three arms, so the fine-tuned panel carries
-    # its three seeds beside the SVM and the elastic-net logistic member (27 configurations in all)
-    ft += sorted([(f"KNN (cosine), seed {s}",) + get(f"finetuned|KNN_cosine_l2|seed{s}")
-                  for s in ("42", "7", "2024")], key=lambda t: -t[1])
 groups.append(("finetuned", ft))
 
 def draw(name, size, xlim, xticks, label_ci):
@@ -59,7 +55,7 @@ def draw(name, size, xlim, xticks, label_ci):
     ax.set_yticks(ticks); ax.set_yticklabels(labs); ax.set_xlim(*xlim); ax.set_xticks(xticks)
     ax.set_ylim(-y + 1.6, 1.25)
     ax.set_xlabel("Test accuracy (%) with the 95 per cent bootstrap interval")
-    fig.subplots_adjust(left=0.18, right=0.985, top=0.985, bottom=0.07)
+    fig.subplots_adjust(left=0.195, right=0.985, top=0.985, bottom=0.07)
     fig.set_size_inches(size[0] / DPI, size[1] / DPI); fig.savefig(f"{OUT}/{name}.png", dpi=DPI); plt.close(fig)
 
 draw("Figure14", (8533, 7032), (92, 97.6), [92, 93, 94, 95, 96, 97], False)
