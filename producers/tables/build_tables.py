@@ -97,10 +97,9 @@ def table14(rows):
         allrows = [dict(r, representation=key, classifier=r['model']) for r in w2v if r['representation'] == key]
         for r in allrows:
             r['accuracy'] = float(r['accuracy']); r['macro_f1'] = float(r['macro_f1'])
-        # The paper's sixteen-row Word2Vec banks use the logistic ElasticNet
-        # variant and the unchanged KNN row; the cosine-KNN variant is reported
-        # separately and is not substituted in Table 13.
-        sub = [r for r in allrows if r['model'] not in ('KNN_cosine_l2', 'ElasticNet')]
+        # The paper's sixteen-row Word2Vec banks use the logistic ElasticNet and
+        # the cosine KNN, as in every other arm.
+        sub = [r for r in allrows if r['model'] not in ('KNN', 'ElasticNet')]
         for r in sub:
             r['accuracy'] = float(r['accuracy']); r['macro_f1'] = float(r['macro_f1'])
         groups.append((label, sub))
